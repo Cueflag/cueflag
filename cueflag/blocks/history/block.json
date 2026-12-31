@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cueflag/history",
+  "title": "Cueflag Watch History",
+  "category": "media",
+  "icon": "backup",
+  "description": "Lets signed-in members turn their own watch history off or on, without opening their WordPress profile.",
+  "keywords": [ "video", "privacy", "progress", "account" ],
+  "textdomain": "cueflag",
+  "supports": { "html": false, "align": [ "wide", "full" ] },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}

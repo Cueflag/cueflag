@@ -1,0 +1,11 @@
+# Source: Really Simple Security (Really Simple SSL) 9.8.5 (github.com/Really-Simple-Plugins/really-simple-ssl,
+# master at 9.8.5), class-admin.php get_redirect_rules() for ssl_type SERVER-HTTPS-ON with a
+# .well-known/acme-challenge folder present; marker name from security/functions.php.
+# BEGIN Really Simple Security Redirect
+<IfModule mod_rewrite.c>
+RewriteEngine on
+RewriteCond %{HTTPS} !=on [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+# END Really Simple Security Redirect

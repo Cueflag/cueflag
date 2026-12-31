@@ -1,0 +1,9 @@
+#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:31
+#EXT-X-PLAYLIST-TYPE:VOD
+#EXTINF:30,
+https://chunk-test.fastly.mux.com/v1/subtitle/abc/0.vtt?skid=default&signature=x
+#EXTINF:30,
+1.vtt?skid=default&signature=y
+#EXT-X-ENDLIST

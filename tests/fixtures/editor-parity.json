@@ -1,0 +1,567 @@
+{
+ "_comment": "Shared by tests/php/EditorParityTest.php (Resolver, Chapters, Settings) and tests/js/parity.test.ts (cueflag/blocks/player/helpers.js). id: the playback ID the server resolves, '' when it rejects the value. kept: how many chapters Render keeps from the block's text. titleDisplay: whether the player's effective title display is custom (the block editor's Title field shows) for the block's value and the site's saved one.",
+ "ids": [
+  {
+   "input": "http://stream.mux.com/abc123.m3u8",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/abc123.mp4",
+   "id": ""
+  },
+  {
+   "input": "https://image.mux.com/abc123/thumbnail.jpg",
+   "id": ""
+  },
+  {
+   "input": "https://evil.test/?u=stream.mux.com/abc123",
+   "id": ""
+  },
+  {
+   "input": " abc123 ",
+   "id": "abc123"
+  },
+  {
+   "input": "abc 123",
+   "id": ""
+  },
+  {
+   "input": "HTTPS://stream.mux.com/abc123",
+   "id": "abc123"
+  },
+  {
+   "input": "https://STREAM.MUX.COM/abc123",
+   "id": "abc123"
+  },
+  {
+   "input": "stream.mux.com/abc123",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/abc123/high.mp4",
+   "id": "abc123"
+  },
+  {
+   "input": "",
+   "id": ""
+  },
+  {
+   "input": "MadeUp00Playback02Id00ForTestsOnly01AbCdEfGh02Xyz",
+   "id": "MadeUp00Playback02Id00ForTestsOnly01AbCdEfGh02Xyz"
+  },
+  {
+   "input": "httpAbc123",
+   "id": "httpAbc123"
+  },
+  {
+   "input": "\tabc123\n",
+   "id": "abc123"
+  },
+  {
+   "input": "abc123 ",
+   "id": ""
+  },
+  {
+   "input": "HTTP://stream.mux.com/abc123",
+   "id": ""
+  },
+  {
+   "input": "Https://Stream.Mux.Com/abc123.m3u8?redundant_streams=true",
+   "id": "abc123"
+  },
+  {
+   "input": "https://stream.mux.com/abc123#t=10",
+   "id": "abc123"
+  },
+  {
+   "input": "https://stream.mux.com.evil.com/abc123",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/abc123\n/x",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/",
+   "id": ""
+  },
+  {
+   "input": "abc-123",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/abc123.M3U8",
+   "id": ""
+  },
+  {
+   "input": "https://stream.mux.com/abc123.m3u8",
+   "id": "abc123"
+  }
+ ],
+ "chapters": [
+  {
+   "text": "0:00 Intro\n0:00 Dup",
+   "kept": 1
+  },
+  {
+   "text": "1:75 Bad seconds",
+   "kept": 0
+  },
+  {
+   "text": "99:99:99 Bad",
+   "kept": 0
+  },
+  {
+   "text": "1:2:3:4 Too many",
+   "kept": 0
+  },
+  {
+   "text": "1..2 Dots",
+   "kept": 0
+  },
+  {
+   "text": ": Colon",
+   "kept": 0
+  },
+  {
+   "text": ". Dot",
+   "kept": 0
+  },
+  {
+   "text": "0:00 <b></b>",
+   "kept": 0
+  },
+  {
+   "text": "0:00 &nbsp;",
+   "kept": 0
+  },
+  {
+   "text": "0:00 -",
+   "kept": 0
+  },
+  {
+   "text": "1:23",
+   "kept": 0
+  },
+  {
+   "text": " 0:00 Lead nbsp",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Intro",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Intro\r\n1:00 Next",
+   "kept": 2
+  },
+  {
+   "text": "200:00:00 Long",
+   "kept": 0
+  },
+  {
+   "text": "0:04.5 Half",
+   "kept": 1
+  },
+  {
+   "text": "1:23abc",
+   "kept": 1
+  },
+  {
+   "text": "0:00 —",
+   "kept": 0
+  },
+  {
+   "text": "0:00 - - x",
+   "kept": 1
+  },
+  {
+   "text": "12 Twelve seconds",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Intro\n\n\n5:00 Five",
+   "kept": 2
+  },
+  {
+   "text": "0:00 — Em dash",
+   "kept": 1
+  },
+  {
+   "text": "0:00 – En dash",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Nbsp separator",
+   "kept": 1
+  },
+  {
+   "text": "0:00\tTab",
+   "kept": 1
+  },
+  {
+   "text": " 0:00 Em space first",
+   "kept": 1
+  },
+  {
+   "text": "0:00 -   ",
+   "kept": 0
+  },
+  {
+   "text": "0:00 — ",
+   "kept": 0
+  },
+  {
+   "text": "0:00 <br>",
+   "kept": 0
+  },
+  {
+   "text": "0:00 <br/><i></i>",
+   "kept": 0
+  },
+  {
+   "text": "0:00 <b>x</b>",
+   "kept": 1
+  },
+  {
+   "text": "0:00 &emsp;&#32;&Tab;",
+   "kept": 0
+  },
+  {
+   "text": "0:00 &#13;",
+   "kept": 1
+  },
+  {
+   "text": "0:00 &#xA0;&#X3000;",
+   "kept": 0
+  },
+  {
+   "text": "0:00 &amp;nbsp;",
+   "kept": 1
+  },
+  {
+   "text": "0:00 &NBSP;",
+   "kept": 1
+  },
+  {
+   "text": "0:00 &nbsp",
+   "kept": 1
+  },
+  {
+   "text": "0:00 I <3 writing",
+   "kept": 1
+  },
+  {
+   "text": "0:00 a < b",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Q&amp;A",
+   "kept": 1
+  },
+  {
+   "text": "167:59:59 Week less a second",
+   "kept": 1
+  },
+  {
+   "text": "168:00:00 A week",
+   "kept": 1
+  },
+  {
+   "text": "168:00:01 Over a week",
+   "kept": 0
+  },
+  {
+   "text": "604800 Seconds in a week",
+   "kept": 1
+  },
+  {
+   "text": "604801 Too many seconds",
+   "kept": 0
+  },
+  {
+   "text": "0:60 Sixty seconds",
+   "kept": 0
+  },
+  {
+   "text": "60:00 Sixty minutes",
+   "kept": 1
+  },
+  {
+   "text": "1:60:00 Sixty minutes with hours",
+   "kept": 0
+  },
+  {
+   "text": "1.5 Decimal",
+   "kept": 1
+  },
+  {
+   "text": "1. Trailing dot",
+   "kept": 0
+  },
+  {
+   "text": "0:00.5.5 Two dots",
+   "kept": 0
+  },
+  {
+   "text": "٣ Arabic-Indic digit",
+   "kept": 0
+  },
+  {
+   "text": "0:04.5 A\n0:04.5004 Same to the millisecond",
+   "kept": 1
+  },
+  {
+   "text": "1:00 B\n0:00 A\n1:00 Dup",
+   "kept": 2
+  },
+  {
+   "text": "1:00:00 Hour\n60:00 Same time",
+   "kept": 1
+  },
+  {
+   "text": "not a chapter\n0:00 Intro",
+   "kept": 1
+  },
+  {
+   "text": "0:00 Åsa\n1:00 Zażółć",
+   "kept": 2
+  },
+  {
+   "text": "0:00 a 1:00 b2:00 c",
+   "kept": 3
+  },
+  {
+   "text": "0:00 a\r1:00 b\f2:00 c\u000b3:00 d",
+   "kept": 4
+  },
+  {
+   "text": "0:00.0625 Tie rounds to even\n0:00.062 Same key",
+   "kept": 1
+  },
+  {
+   "text": "0:00.1875 Tie rounds to even\n0:00.188 Same key",
+   "kept": 1
+  },
+  {
+   "text": "0:00.0625 A\n0:00.063 Different key",
+   "kept": 2
+  },
+  {
+   "text": "0:00 &#x00000000a0;&#00032;",
+   "kept": 0
+  },
+  {
+   "text": "0:00 &#x20",
+   "kept": 1
+  },
+  {
+   "text": "0:00 &ThickSpace;&NonBreakingSpace;&VeryThinSpace;",
+   "kept": 0
+  },
+  {
+   "text": "0:00 ᠎",
+   "kept": 0
+  },
+  {
+   "text": "0:00 &#6158;",
+   "kept": 0
+  },
+  {
+   "text": "᠎0:00 T",
+   "kept": 1
+  }
+ ],
+ "titleDisplay": [
+  {
+   "block": "",
+   "site": "hide",
+   "custom": false
+  },
+  {
+   "block": "",
+   "site": "custom",
+   "custom": true
+  },
+  {
+   "block": "",
+   "site": "mux",
+   "custom": false
+  },
+  {
+   "block": "custom",
+   "site": "hide",
+   "custom": true
+  },
+  {
+   "block": "hide",
+   "site": "custom",
+   "custom": false
+  },
+  {
+   "block": "mux",
+   "site": "custom",
+   "custom": false
+  },
+  {
+   "block": " Custom ",
+   "site": "hide",
+   "custom": true
+  },
+  {
+   "block": "custom\n",
+   "site": "hide",
+   "custom": true
+  },
+  {
+   "block": "MUX",
+   "site": "custom",
+   "custom": false
+  },
+  {
+   "block": "bogus",
+   "site": "custom",
+   "custom": true
+  },
+  {
+   "block": "",
+   "site": "CUSTOM",
+   "custom": true
+  },
+  {
+   "block": "",
+   "site": "bogus",
+   "custom": false
+  },
+  {
+   "block": "",
+   "site": "",
+   "custom": false
+  },
+  {
+   "block": " custom",
+   "site": "hide",
+   "custom": false
+  },
+  {
+   "block": "custom ",
+   "site": "mux",
+   "custom": false
+  },
+  {
+   "block": " hide",
+   "site": "custom",
+   "custom": true
+  },
+  {
+   "block": "",
+   "site": " custom",
+   "custom": false
+  },
+  {
+   "block": "　custom",
+   "site": "hide",
+   "custom": false
+  }
+ ],
+  "sources": [
+    {"input": "https://media.example.com/a/talk.mp4", "zone": "", "source": {"provider": "file", "name": "talk.mp4", "src": "https://media.example.com/a/talk.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/talk.MP4", "zone": "", "source": {"provider": "file", "name": "talk.MP4", "src": "https://media.example.com/talk.MP4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/talk.m4v", "zone": "", "source": {"provider": "file", "name": "talk.m4v", "src": "https://media.example.com/talk.m4v", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/talk.mov", "zone": "", "source": {"provider": "file", "name": "talk.mov", "src": "https://media.example.com/talk.mov", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/talk.webm", "zone": "", "source": {"provider": "file", "name": "talk.webm", "src": "https://media.example.com/talk.webm", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/live/index.m3u8?token=a.b&x=%20#t=5", "zone": "", "source": {"provider": "file", "name": "index.m3u8", "src": "https://media.example.com/live/index.m3u8?token=a.b&x=%20#t=5", "hls": true, "thumbnail": ""}},
+    {"input": "https://media.example.com:8443/My%20talk.mp4", "zone": "", "source": {"provider": "file", "name": "My talk.mp4", "src": "https://media.example.com:8443/My%20talk.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/100%.mp4", "zone": "", "source": {"provider": "file", "name": "100%.mp4", "src": "https://media.example.com/100%.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/café.mp4", "zone": "", "source": {"provider": "file", "name": "café.mp4", "src": "https://media.example.com/café.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "  https://media.example.com/talk.mp4\n", "zone": "", "source": {"provider": "file", "name": "talk.mp4", "src": "https://media.example.com/talk.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4", "zone": "", "source": {"provider": "file", "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4", "src": "https://media.example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://media.example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé.mp4", "zone": "", "source": null},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/play_720p.mp4?x=1", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://VZ-0A1B2C3D-4E5.B-CDN.NET/EB1C4F77-0CDA-46BE-B47D-1118AD7C2FFE", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net:443/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "zone": "", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://iframe.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "zone": "vz-0a1b2c3d-4e5", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://iframe.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "zone": "", "source": null},
+    {"input": "https://iframe.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?autoplay=true", "zone": "vz-0a1b2c3d-4e5", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://iframe.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe?autoplay=true", "zone": "", "source": null},
+    {"input": "https://player.mediadelivery.net/play/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/", "zone": "vz-0a1b2c3d-4e5", "source": {"provider": "bunny", "name": "eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://vz-0a1b2c3d-4e5.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://player.mediadelivery.net/play/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/", "zone": "", "source": null},
+    {"input": "https://iframe.mediadelivery.net/embed/759/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "zone": "a b", "source": null},
+    {"input": "https://iframe.mediadelivery.net/embed/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe", "zone": "vz-0a1b2c3d-4e5", "source": null},
+    {"input": "https://a.b.b-cdn.net/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "zone": "", "source": null},
+    {"input": "https://files.b-cdn.net/talks/one.mp4", "zone": "", "source": {"provider": "file", "name": "one.mp4", "src": "https://files.b-cdn.net/talks/one.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://vz-0a1b2c3d-4e5.b-cdn.net:8443/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "zone": "", "source": {"provider": "file", "name": "playlist.m3u8", "src": "https://vz-0a1b2c3d-4e5.b-cdn.net:8443/eb1c4f77-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": ""}},
+    {"input": "", "zone": "", "source": null},
+    {"input": "abc123", "zone": "", "source": null},
+    {"input": "http://media.example.com/talk.mp4", "zone": "", "source": null},
+    {"input": "//media.example.com/talk.mp4", "zone": "", "source": null},
+    {"input": "https://user:pw@media.example.com/talk.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/talk.mp4/", "zone": "", "source": null},
+    {"input": "https://media.example.com/talk.avi", "zone": "", "source": null},
+    {"input": "https://media.example.com/?f=talk.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/#talk.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/my talk.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/a\"b.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/a[1].mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com/a\\b.mp4", "zone": "", "source": null},
+    {"input": "https://media.example.com\n/talk.mp4", "zone": "", "source": null},
+    {"input": "https://-media.example.com/talk.mp4", "zone": "", "source": null},
+    {"input": "https://stream.mux.com/abc123.m3u8", "zone": "", "source": null},
+    {"input": "https://stream.mux.com/a-b/high.mp4", "zone": "", "source": null},
+    {"input": "https://image.mux.com/abc123/a.mp4", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/watch?v=abc", "zone": "", "source": null},
+    {"input": "https://vimeo.com/123456", "zone": "", "source": {"provider": "vimeo", "name": "123456", "src": "https://vimeo.com/123456", "hls": false, "thumbnail": ""}},
+    {"input": "javascript:alert(1)//a.mp4", "zone": "", "source": null},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/original", "zone": "", "source": {"provider": "bunny", "name": "3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail_a5dcb377.jpg", "zone": "", "source": {"provider": "bunny", "name": "3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/captions/en.vtt", "zone": "", "source": {"provider": "bunny", "name": "3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/1280x720/video.m3u8", "zone": "", "source": {"provider": "bunny", "name": "3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/preview.webp", "zone": "", "source": {"provider": "bunny", "name": "3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/playlist.m3u8", "hls": true, "thumbnail": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/thumbnail.jpg"}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/lesson-1.mp4", "zone": "", "source": {"provider": "file", "name": "lesson-1.mp4", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/lesson-1.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/a/playlist.mp4", "zone": "", "source": {"provider": "file", "name": "playlist.mp4", "src": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/a/playlist.mp4", "hls": false, "thumbnail": ""}},
+    {"input": "https://myfiles.b-cdn.net/3f2b1c4d-0cda-46be-b47d-1118ad7c2ffe/notes.txt", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/watch?v=aqz-KE-bpKQ", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://YouTube.com/watch?list=PL123&v=aqz-KE-bpKQ&t=90s#x", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://m.youtube.com/watch/?v=aqz-KE-bpKQ", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://music.youtube.com/watch?v=aqz-KE-bpKQ&si=abc_DEF", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://youtu.be/aqz-KE-bpKQ?si=abc_DEF&t=5", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://youtu.be/aqz-KE-bpKQ/", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://www.youtube.com/shorts/aqz-KE-bpKQ", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://www.youtube.com/live/aqz-KE-bpKQ?feature=share", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?rel=0", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://www.youtube.com:443/embed/aqz-KE-bpKQ", "zone": "", "source": {"provider": "youtube", "name": "aqz-KE-bpKQ", "src": "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ", "hls": false, "thumbnail": "https://i.ytimg.com/vi/aqz-KE-bpKQ/hqdefault.jpg"}},
+    {"input": "https://www.youtube.com/watch?v=__________-", "zone": "", "source": {"provider": "youtube", "name": "__________-", "src": "https://www.youtube-nocookie.com/embed/__________-", "hls": false, "thumbnail": "https://i.ytimg.com/vi/__________-/hqdefault.jpg"}},
+    {"input": "http://www.youtube.com/watch?v=aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/watch?v=aqz-KE-bpKQx", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/watch?xv=aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://youtu.be/aqz-KE-bpK", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/embed/videoseries?list=PL123", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/embed/live_stream?channel=UC123", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/playlist?list=PL123", "zone": "", "source": null},
+    {"input": "https://www.youtube.com/@channel", "zone": "", "source": null},
+    {"input": "https://youtube.com.example.com/watch?v=aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://notyoutube.com/watch?v=aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://www.youtube.com:8443/embed/aqz-KE-bpKQ", "zone": "", "source": null},
+    {"input": "https://vimeo.com/76979871", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://www.vimeo.com/76979871/?share=copy#t=9s", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/123456789/0a1b2c3d4e", "zone": "", "source": {"provider": "vimeo", "name": "123456789", "src": "https://vimeo.com/123456789/0a1b2c3d4e", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/123456789?h=0a1b2c3d4e", "zone": "", "source": {"provider": "vimeo", "name": "123456789", "src": "https://vimeo.com/123456789/0a1b2c3d4e", "hls": false, "thumbnail": ""}},
+    {"input": "https://player.vimeo.com/video/123456789?badge=0&h=0a1b2c3d4e&app_id=1", "zone": "", "source": {"provider": "vimeo", "name": "123456789", "src": "https://vimeo.com/123456789/0a1b2c3d4e", "hls": false, "thumbnail": ""}},
+    {"input": "https://player.vimeo.com/video/76979871", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/channels/staffpicks/76979871", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/groups/shortfilms/videos/76979871", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/showcase/1234/video/76979871", "zone": "", "source": {"provider": "vimeo", "name": "76979871", "src": "https://vimeo.com/76979871", "hls": false, "thumbnail": ""}},
+    {"input": "https://vimeo.com/event/76979871", "zone": "", "source": null},
+    {"input": "https://vimeo.com/showcase/1234", "zone": "", "source": null},
+    {"input": "https://vimeo.com/somebody", "zone": "", "source": null},
+    {"input": "https://vimeo.com/1234567890123", "zone": "", "source": null},
+    {"input": "https://vimeo.com/76979871/notahash", "zone": "", "source": null},
+    {"input": "http://vimeo.com/76979871", "zone": "", "source": null},
+    {"input": "https://player.vimeo.com/external/76979871.hd.mp4?s=abc", "zone": "", "source": {"provider": "file", "name": "76979871.hd.mp4", "src": "https://player.vimeo.com/external/76979871.hd.mp4?s=abc", "hls": false, "thumbnail": ""}}
+  ]
+}

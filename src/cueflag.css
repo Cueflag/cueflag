@@ -1,0 +1,1930 @@
+/* Size the player; the packaged skin's root is the media-container. */
+.cueflag media-container.media-skin {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+/* Gives the skin Video.js's translations (Skin.php); it is no box of its own. */
+.cueflag media-i18n {
+  display: contents;
+}
+
+/*
+ * Until the custom elements upgrade (slow or failed script, or no JavaScript),
+ * the player is a poster-sized box: PHP sets --cueflag-poster on <video-player>
+ * to the poster, or the Mux thumbnail. The skin's markup inside is hidden, so
+ * its button labels never show as loose text.
+ */
+.cueflag {
+  position: relative;
+  /*
+   * Never a scroll anchor: WebKit (Safari 26's scroll anchoring) picked a node in the controls,
+   * and their hide transition then scrolled the page 64px about 2 s after play, by itself
+   * (Task 14's browser check). The page must not move under the reader.
+   */
+  overflow-anchor: none;
+}
+
+.cueflag :is(video-player, live-video-player):not(:defined) {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000 var(--cueflag-poster, none) center / cover no-repeat;
+}
+
+.cueflag :is(video-player, live-video-player):not(:defined) > * {
+  display: none;
+}
+
+/*
+ * Still not upgraded after a while: a browser too old for the player (Safari
+ * before 16.4), a module that failed to load, or one still loading on a slow
+ * connection. PHP puts the translated message in data-cueflag-fallback; it fades
+ * in over the poster only after --cueflag-fallback-delay, so a normal load never
+ * flashes it. Until then it is visibility: hidden as well as transparent, so
+ * screen readers don't announce it either. Reduced motion: it appears at the same
+ * time, without the fade. Without JavaScript the <noscript> message says it
+ * instead.
+ */
+.cueflag :is(video-player, live-video-player):not(:defined)::after {
+  content: attr(data-cueflag-fallback);
+  position: absolute;
+  inset-inline: 1em;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.75em 1em;
+  border-radius: 0.5em;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  animation: cueflag-fallback 0.3s ease-out var(--cueflag-fallback-delay, 8s) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cueflag :is(video-player, live-video-player):not(:defined)::after {
+    animation-duration: 0s;
+  }
+}
+
+@media (scripting: none) {
+  .cueflag :is(video-player, live-video-player):not(:defined)::after {
+    content: none;
+  }
+}
+
+@keyframes cueflag-fallback {
+  to {
+    opacity: 1;
+    visibility: visible; /* discrete: visible for the whole fade */
+  }
+}
+
+.cueflag-noscript {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.75em 1em;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+  text-align: center;
+}
+
+/* Media that didn't resolve, as visitors see it (editors get the reason instead). */
+.cueflag-unavailable {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  padding: 1em;
+  box-sizing: border-box;
+  background: #1f1f1f;
+  color: #e6e6e6;
+  text-align: center;
+}
+
+/*
+ * A refused viewer's box can carry the author's own poster (never a Mux image): PHP sets
+ * --cueflag-poster on it. Dimmed, so the message stays readable over it.
+ */
+.cueflag-unavailable[style*="--cueflag-poster"] {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.65)),
+    #1f1f1f var(--cueflag-poster) center / cover no-repeat;
+}
+
+/*
+ * Brand colour from Settings → Cueflag. PHP sets --cueflag-accent, and sets
+ * --cueflag-accent-text to black or white to contrast with it (Task 12). When
+ * either is unset, var() makes the --media-* property guaranteed-invalid, so
+ * the skin's own fallback colour applies.
+ */
+.cueflag {
+  --media-accent-color: var(--cueflag-accent);
+  --media-accent-text-color: var(--cueflag-accent-text);
+}
+
+/*
+ * Themes such as Kadence style bare button and img with unlayered rules, which
+ * beat every rule in the skin's cascade layers. Unlayered on purpose: it
+ * discards all unlayered declarations for these elements, the theme's
+ * included, and falls back to the skin's layers. Every input inside
+ * .media-skin too: today only the search input.
+ *
+ * The :not(#…) lifts this above any class-and-state theme rule: Kadence's
+ * input[type="search"]:focus, and Twenty Twenty-One's
+ * button:not(:hover):not(:active):not(.has-background), which painted the
+ * search button white in its dark mode.
+ */
+.cueflag .media-skin :is(button, img, input):not(#cueflag-reset) {
+  all: revert-layer;
+}
+
+/*
+ * Cueflag's layout and control styles. A named layer declared after the skin's
+ * base/components/utilities layers, so it wins over the skin without needing
+ * extra specificity, and survives the revert-layer reset above.
+ */
+@layer cueflag {
+  /* The poster shows while the video stands at its start: src/elements/poster.ts. */
+  .cueflag .media-poster[data-cueflag-shown="true"] {
+    opacity: 1;
+  }
+
+  .cueflag .media-poster[data-cueflag-shown="false"] {
+    opacity: 0;
+  }
+
+  /*
+   * The scrub preview's chapter title and time sit on a solid panel attached just
+   * below the thumbnail, clear of the slider. The skin prints them as plain white text over the frame,
+   * which can't be read on light slides. Near-opaque, so any frame behind it is
+   * fine; the panel's colour is inherited by both parts, so each has it.
+   */
+  .cueflag .media-slider-preview {
+    --cueflag-preview-label-height: calc(0.8125rem * 1.35 + var(--media-spacing) * 2);
+  }
+
+  /* The thumbnail moves up by the panel's height, so the panel fills the gap it left. */
+  .cueflag .media-slider-thumbnail {
+    bottom: calc(100% + var(--media-slider-preview-offset) + var(--cueflag-preview-label-height));
+  }
+
+  .cueflag .media-time-slider-preview-content {
+    bottom: auto;
+    top: calc(-1 * (var(--media-slider-preview-offset) + var(--cueflag-preview-label-height)) + var(--media-spacing));
+    height: var(--cueflag-preview-label-height);
+    align-items: center;
+    gap: calc(var(--media-spacing) * 1.5);
+    max-width: var(--media-slider-preview-max-width);
+    box-sizing: border-box;
+    padding: 0 calc(var(--media-spacing) * 2.5);
+    border-radius: var(--media-popup-radius);
+    background-color: rgb(16 16 16 / 0.92);
+    color: var(--media-popover-foreground, #fff);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .cueflag .media-time-slider-preview-content > .media-time-slider-chapter-title,
+  .cueflag .media-time-slider-preview-content > .media-time-slider-value {
+    background-color: inherit;
+  }
+
+  .cueflag .media-time-slider-preview-content > .media-time-slider-value {
+    flex: none;
+    opacity: 0.85;
+  }
+
+  /*
+   * Presto-style layout at every width: the time slider gets its own full-width
+   * row above the buttons (the neutral skin only does this below 42rem). It is
+   * first in the template's source order too, so focus order matches.
+   */
+  .cueflag .video-controls-wrap {
+    flex-wrap: wrap;
+  }
+
+  .cueflag .video-time-slider-group {
+    flex: 0 0 100%;
+    mask-image: none;
+  }
+
+  .cueflag .video-controls-start {
+    flex: none;
+  }
+
+  .cueflag .video-controls-end {
+    flex: 1;
+    min-width: 0;
+    mask-image: none;
+  }
+
+  /*
+   * Narrow players: drop the least-needed controls before the right-hand group
+   * runs into the time display (the skin already drops captions below 22.5rem
+   * and settings below 15rem).
+   */
+  @container media-root (width < 26.5rem) {
+    .cueflag .video-controls-seek-button {
+      display: none;
+    }
+  }
+
+  @container media-root (width < 20rem) {
+    .cueflag .video-controls-pip-button {
+      display: none;
+    }
+  }
+
+  /*
+   * Volume sits on the right, so its popover opens leftwards (the skin's
+   * side="left" variant) over the chapters button; fade that out meanwhile,
+   * as the skin does for whatever its popover covers. A focused trigger stays
+   * visible.
+   *
+   * These :has() selectors mirror the skin's own
+   * :has([data-volume-level][aria-expanded="true"]) rules (skin.css ~2818 and
+   * ~2875, the .video-controls-end mask and the .video-controls-time fade).
+   * Re-check them whenever the skin is updated.
+   */
+  .cueflag .cueflag-chapters-trigger {
+    transition-property: opacity;
+    transition-duration: var(--media-duration-instant);
+  }
+
+  .cueflag .video-controls-content:has([data-volume-level][aria-expanded="true"]) .cueflag-chapters-trigger:not(:focus-visible) {
+    opacity: 0;
+  }
+
+  /*
+   * The skin fades the time display while the volume popover is open, since its
+   * own popover opens over it. At 42rem and wider the leftward popover is
+   * nowhere near the time display, so keep it visible.
+   */
+  @container media-root (width >= 42rem) {
+    .cueflag .video-controls-content:has([data-volume-level][aria-expanded="true"]) .video-controls-time {
+      opacity: 1;
+    }
+  }
+
+  /*
+   * Captions clear the two-row control bar (the slider has its own row at every
+   * width; the neutral skin's -14 × spacing assumes one row at >= 42rem). Set on
+   * the media element: <mux-video>'s (and <hlsjs-video>'s) <video> is in its shadow root and only
+   * inherits this property, so the skin's own narrow rule on `video` never reaches it.
+   * Firefox can't lift captions at all: Video.js moves them through
+   * ::-webkit-media-text-track-container, which Firefox doesn't have (an upstream
+   * limit), so there they can still overlap the controls.
+   */
+  .cueflag .media-skin[data-controls-visible] :is(mux-video, hlsjs-video, video) {
+    --media-caption-track-y: calc(var(--media-spacing) * -17);
+  }
+
+  @container media-root (width >= 42rem) {
+    .cueflag .media-skin[data-controls-visible] :is(mux-video, hlsjs-video, video) {
+      --media-caption-track-y: calc(var(--media-spacing) * -19);
+    }
+  }
+
+  /* ±10 s seek buttons: the number sits inside the circular arrow (from the default skin). */
+  .cueflag .media-seek-button-content {
+    display: grid;
+    position: relative;
+  }
+
+  .cueflag .media-seek-button-backward-icon {
+    scale: -1 1;
+  }
+
+  .cueflag .media-seek-button-label {
+    position: absolute;
+    bottom: -3px;
+    font-size: 0.7em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+  }
+
+  .cueflag .media-seek-button-backward-label {
+    left: -1px;
+  }
+
+  .cueflag .media-seek-button-forward-label {
+    right: -1px;
+  }
+
+  /* Duration display: the skin hides it (and the separator) below 42rem; no Cueflag rule needed. */
+
+  /*
+   * Chapter menu. Rows are the skin's .media-menu-radio-item, which already
+   * gives them padding, radius, the pointer cursor, the accent highlight for
+   * pointer and keyboard, the focus ring and the check mark. The skin also caps
+   * the popup at 56 × spacing and scrolls it. These rules only turn a row into
+   * a time column and a wrapping title.
+   */
+  .cueflag .cueflag-chapter {
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: calc(var(--media-spacing) * 3);
+    text-align: start;
+    white-space: normal;
+  }
+
+  /*
+   * The menu sizes its popup from a whole-pixel measurement of the content,
+   * which can come out a fraction short of the widest row. Settings rows don't
+   * wrap, so it doesn't show there; ours do, and the last word of that row
+   * would wrap onto a line the popup has no height for. One spare pixel at the
+   * end absorbs the rounding.
+   */
+  .cueflag .cueflag-chapters-menu > .media-menu-content {
+    inset-inline-end: calc(var(--media-spacing) - 1px);
+  }
+
+  .cueflag .cueflag-chapter .media-menu-item-indicator {
+    align-self: center;
+  }
+
+  /* Time column: fixed width and steady digits, so the colons line up. */
+  .cueflag .cueflag-chapter-time {
+    flex: none;
+    min-width: 5ch; /* "59:59" */
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.65;
+  }
+
+  .cueflag .cueflag-chapters-menu[data-hours] .cueflag-chapter-time {
+    min-width: 7ch; /* "1:22:58" */
+  }
+
+  /* Titles wrap rather than stretching the menu across the player. */
+  .cueflag .cueflag-chapter-title {
+    min-width: 0;
+    max-width: calc(var(--media-spacing) * 60);
+    overflow-wrap: anywhere;
+  }
+
+  /* Visually hidden, still read (the status announcer's pattern). Never display: none on a live region. */
+  .cueflag .cueflag-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /*
+   * Search (Phase 1, decisions 42, 43 and 51). <cueflag-search> sits in <media-controls>, top
+   * right, as in Presto: a Search button, and a panel that opens to its right, in source order.
+   * It shows on the poster before the first play: <media-controls> reflects data-visible while
+   * paused, and only the control bar (not this) is hidden until playback starts. Once playing it
+   * fades with the controls, unless the panel is open or something in it has visible focus (the
+   * element also holds the controls up while the panel is open).
+   */
+  .cueflag .cueflag-search {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    z-index: 30;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--media-controls-foreground, #fff);
+    text-shadow: 0 1px 0 var(--media-shadow-current-color, rgb(0 0 0 / 0.25));
+    transition-property: opacity, translate, filter;
+    transition-duration: var(--media-duration-controls, 0.15s);
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .cueflag .cueflag-search[hidden] {
+    display: none;
+  }
+
+  .cueflag media-controls:not([data-visible]) > .cueflag-search:not(:has(:focus-visible, > .cueflag-search-panel:not([hidden]))) {
+    opacity: 0;
+    translate: 0 calc(min(var(--media-hidden-offset, 0.5rem), var(--media-control-size, 2rem)) * -1);
+    pointer-events: none;
+  }
+
+  @media (pointer: fine) {
+    .cueflag media-controls:not([data-visible]) > .cueflag-search:not(:has(:focus-visible, > .cueflag-search-panel:not([hidden]))) {
+      filter: blur(var(--media-hidden-blur, 0));
+    }
+  }
+
+  /* Keep the title's text clear of the Search button. */
+  .cueflag .media-skin:has(.cueflag-search:not([hidden])) .media-title {
+    padding-inline-end: calc(var(--media-control-size, 2rem) + 1rem);
+  }
+
+  /*
+   * Contrast against the picture, whatever the frame: the button, and the open panel with it, sit
+   * on a translucent dark surface (a top scrim alone vanished over light slides, and there's no
+   * title scrim when the title is hidden). The skin's hover, focus and expanded states still
+   * colour the button itself. At 0.78 over a white frame the surface is rgb(69 69 69): white text
+   * on it is 9.6:1, the placeholder (90 %) 8.2:1, and the input's underline (60 %) 4.7:1.
+   */
+  .cueflag .cueflag-search {
+    border-radius: calc(var(--media-control-radius, 0.5rem) + 0.125rem);
+    background-color: rgb(16 16 16 / 0.78);
+    padding: 0.125rem;
+  }
+
+  .cueflag .cueflag-search:has(> .cueflag-search-panel:not([hidden])) {
+    padding-inline-end: 0.25rem;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .cueflag .cueflag-search {
+      background-color: rgb(16 16 16);
+    }
+  }
+
+  .cueflag .cueflag-search-panel:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+
+  .cueflag .cueflag-search-input {
+    box-sizing: border-box;
+    inline-size: clamp(8rem, 30cqi, 16rem);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0.25em 0.125em;
+    border: 0;
+    border-block-end: 1px solid color-mix(in oklab, currentColor 60%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1em;
+    line-height: 1.5;
+    text-shadow: inherit;
+    appearance: none;
+  }
+
+  /* iOS Safari zooms the page into a focused field whose text is under 16px. */
+  @media (pointer: coarse) {
+    .cueflag .cueflag-search-input {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  .cueflag .cueflag-search-input::placeholder {
+    color: inherit;
+    opacity: 0.9;
+  }
+
+  .cueflag .cueflag-search-input::-webkit-search-cancel-button,
+  .cueflag .cueflag-search-input::-webkit-search-decoration {
+    appearance: none;
+    display: none;
+  }
+
+  .cueflag .cueflag-search-input:focus {
+    outline: none;
+  }
+
+  /*
+   * Two-tone, so it shows over any frame and next to any accent: a white ring between two dark
+   * ones (the outline paints over the shadow where they overlap).
+   */
+  .cueflag .cueflag-search-input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(0 0 0 / 0.8);
+  }
+
+  .cueflag .cueflag-search-count {
+    min-inline-size: 3.5ch;
+    padding-inline: 0.25em;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .cueflag .cueflag-search-count:empty {
+    display: none;
+  }
+
+  .cueflag .cueflag-search :is(.cueflag-search-prev, .cueflag-search-next):disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  /*
+   * Narrow players (where the seek buttons go): the open panel spans the top, and the input takes
+   * what's left.
+   */
+  @container media-root (width < 26.5rem) {
+    .cueflag .cueflag-search:has(> .cueflag-search-panel:not([hidden])) {
+      inset-inline-start: 0.5rem;
+    }
+
+    .cueflag .cueflag-search-panel:not([hidden]) {
+      flex: 1;
+    }
+
+    .cueflag .cueflag-search-input {
+      flex: 1;
+      inline-size: auto;
+    }
+
+    .cueflag .media-skin:has(.cueflag-search-panel:not([hidden])) .media-title {
+      visibility: hidden;
+    }
+  }
+
+  /*
+   * Narrower still (320 CSS px pages, WCAG 1.4.10): one row can't fit the input beside a long
+   * counter ("500/500+") and three buttons, so the panel wraps. The input takes the first row on
+   * its own; the counter and the buttons share the second. Both rows fit above the time slider
+   * in a 16:9 player down to 250px wide (141px tall): the panel moves up to the corner and the
+   * input's line is tighter, so even the 16px touch input clears it.
+   */
+  @container media-root (width < 22rem) {
+    .cueflag .cueflag-search:has(> .cueflag-search-panel:not([hidden])) {
+      align-items: flex-start;
+      inset-block-start: 0.25rem;
+      inset-inline: 0.25rem;
+    }
+
+    .cueflag .cueflag-search-panel:not([hidden]) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cueflag .cueflag-search-input {
+      flex: 1 0 100%;
+      order: -1;
+      line-height: 1.25;
+    }
+
+    .cueflag .cueflag-search-count {
+      margin-inline-end: auto;
+    }
+  }
+
+  /*
+   * A failed load: the status region (which also carries the announcements, and is otherwise
+   * visually hidden) shows its message under the panel, while the panel is open. Never
+   * display: none, so it's always heard.
+   */
+  .cueflag .cueflag-search[data-cueflag-failed]:has(> .cueflag-search-panel:not([hidden])) > .cueflag-search-status {
+    position: absolute;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: min(22rem, calc(100cqi - 1rem));
+    block-size: auto;
+    margin: 0;
+    padding: 0.5em 0.75em;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    border-radius: var(--media-popup-radius, 0.5rem);
+    background-color: rgb(16 16 16 / 0.92);
+    color: #fff;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-shadow: none;
+  }
+
+  /*
+   * Search markers on the time slider (skin edit 9). Video.js draws one <div> per cue, unstyled
+   * and aria-hidden; the panel's count and announcements carry the meaning. Ranges start at
+   * --media-slider-marker-start and span --media-slider-marker-width, at least 6px so a short
+   * match is still visible; one that short at the very end is moved back inside the slider.
+   */
+  .cueflag .cueflag-search-markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cueflag .cueflag-search-markers > div {
+    position: absolute;
+    top: 50%;
+    left: min(var(--media-slider-marker-start), calc(100% - max(var(--media-slider-marker-width), 6px)));
+    translate: 0 -50%;
+    inline-size: max(var(--media-slider-marker-width), 6px);
+    block-size: 6px;
+    border-radius: 3px;
+    background: var(--cueflag-search-marker, #ffd54a);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+  }
+
+  .cueflag .cueflag-search-markers > div[data-active] {
+    background: #fff;
+  }
+
+  @media (prefers-contrast: more) {
+    .cueflag .cueflag-search-markers > div {
+      box-shadow: 0 0 0 2px #000;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cueflag .cueflag-search-markers > div {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .cueflag .cueflag-search-markers > div[data-active] {
+      background: HighlightText;
+      outline: 1px solid Highlight;
+    }
+  }
+}
+
+/*
+ * The transcript and [cueflag_time] sit in the theme's content, outside .media-skin, so a theme's
+ * unlayered button and input rules (Kadence's accent buttons) would beat @layer cueflag. As above:
+ * unlayered, revert-layer drops the theme's declarations for these controls, and :not(#…) lifts
+ * this above any class-and-state theme rule.
+ */
+:is(.cueflag-transcript :is(button, input), cueflag-time > .cueflag-time-stamp):not(#cueflag-reset) {
+  all: revert-layer;
+}
+
+/*
+ * The same themes set paragraph and heading margins unlayered (Kadence: .single-content p), which
+ * would beat @layer cueflag and, on the visually hidden status line, add a blank gap. So the
+ * transcript's margins are set here, unlayered, lifted the same way.
+ */
+.cueflag-transcript .cueflag-transcript-para:not(#cueflag-reset) {
+  margin-block: 0 0.75rem;
+}
+
+.cueflag-transcript .cueflag-transcript-speaker:not(#cueflag-reset) {
+  margin-block: 1rem 0.25rem;
+}
+
+.cueflag-transcript .cueflag-transcript-chapter:not(#cueflag-reset) {
+  margin-block: 1.25rem 0.5rem;
+}
+
+.cueflag-transcript .cueflag-transcript-body > :first-child:not(#cueflag-reset) {
+  margin-block-start: 0;
+}
+
+.cueflag-transcript .cueflag-transcript-status:not(#cueflag-reset) {
+  margin: -1px;
+}
+
+.cueflag-transcript[data-cueflag-failed] .cueflag-transcript-status:not(#cueflag-reset) {
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+
+/* The box's own border and padding, over a site's reset (FluentCommunity's portal clears every padding). */
+:is(.cueflag-transcript, .cueflag-transcript-bar, .cueflag-transcript-follow, .cueflag-transcript-body, .cueflag-transcript-resize, .cueflag-transcript-para):not(#cueflag-reset) {
+  box-sizing: border-box;
+  border: revert-layer;
+  padding: revert-layer;
+}
+
+/* Snug under the player it follows, whatever a theme puts between the parts of a post. */
+.cueflag + .cueflag-transcript:not(#cueflag-reset) {
+  margin-block-start: 0;
+}
+
+.cueflag:has(+ .cueflag-transcript:not([hidden])):not(#cueflag-reset) {
+  margin-block-end: 0;
+}
+
+/*
+ * A collapsed eager body is hidden="until-found", so find in page can reach its words and open it
+ * (beforematch). That needs display: block, with content-visibility: hidden doing the hiding;
+ * Kadence's unlayered [hidden] { display: none } would otherwise stop it (A5). Set here as well
+ * as by the UA, so a browser without until-found still hides it (and the script then uses plain
+ * hidden there). Without content-visibility at all, hidden is display: none, as everywhere.
+ */
+.cueflag-transcript-body[hidden="until-found" i]:not(#cueflag-reset) {
+  display: block;
+  content-visibility: hidden;
+}
+
+@supports not (content-visibility: hidden) {
+  .cueflag-transcript-body[hidden]:not(#cueflag-reset) {
+    display: none;
+  }
+}
+
+/*
+ * Following sets the box's scrollTop itself (animated in script, or instant): a theme's
+ * scroll-behavior: smooth (even * { … }) would make it lag, and read as the reader's own scroll.
+ */
+.cueflag-transcript-body:not(#cueflag-reset) {
+  scroll-behavior: auto;
+}
+
+/* Printing shows every transcript in full, collapsed or not, over the theme's [hidden] rule too. */
+@media print {
+  .cueflag-transcript [hidden]:not(#cueflag-reset) {
+    display: block;
+    content-visibility: visible;
+  }
+}
+
+/*
+ * The transcript accordion (Phase 1 Task 14, decisions 39–41, 47, 49, 50, 52). Text is the theme's
+ * currentColor, so contrast follows the theme, light or dark; the highlight is a tint of the
+ * accent behind it, and a coloured edge.
+ */
+@layer cueflag {
+  .cueflag-transcript {
+    --cueflag-mark: color-mix(in srgb, var(--cueflag-accent, #f1a34a) 22%, transparent);
+    --cueflag-mark-edge: var(--cueflag-accent, #f1a34a);
+    --cueflag-mark-deep: color-mix(in srgb, var(--cueflag-mark-edge) 70%, #000);
+    display: block;
+    box-sizing: border-box;
+    margin-block: 0.75rem 1.5rem;
+    border: 2px solid var(--cueflag-mark-edge);
+    border-radius: 12px; /* the player's */
+    /* Raised: a lip in a deeper accent under it, and a soft shadow on the page. */
+    box-shadow: 0 3px 0 var(--cueflag-mark-deep), 0 10px 18px -4px rgb(0 0 0 / 0.35);
+    /* Rounds what is in it, and hides what a roll open or shut has not reached. Not a scroll container. */
+    overflow: clip;
+    /* The one reveal on open (decision 50) leaves a 1rem margin below the box. */
+    scroll-margin-block: 1rem;
+  }
+
+  .cueflag-transcript[hidden] {
+    display: none;
+  }
+
+  .cueflag-transcript-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: linear-gradient(color-mix(in srgb, var(--cueflag-mark-edge) 6%, transparent), color-mix(in srgb, var(--cueflag-mark-edge) 28%, transparent));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); /* light on its upper edge */
+  }
+
+  /* Pressed in. */
+  .cueflag-transcript-bar:has(> .cueflag-transcript-toggle:active) {
+    background: linear-gradient(color-mix(in srgb, var(--cueflag-mark-edge) 30%, transparent), color-mix(in srgb, var(--cueflag-mark-edge) 14%, transparent));
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.28);
+  }
+
+  .cueflag-transcript-bar:has(> .cueflag-transcript-toggle[aria-expanded="true"]) {
+    border-block-end: 2px solid var(--cueflag-mark-edge);
+  }
+
+  .cueflag-transcript-bar:has(> .cueflag-transcript-toggle[hidden]) {
+    display: none;
+  }
+
+  /* The whole bar is the button, from edge to edge; the checkboxes sit at its end while open. */
+  .cueflag-transcript .cueflag-transcript-toggle {
+    flex: 1 1 9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) {
+    .cueflag-transcript :is(.cueflag-transcript-toggle, .cueflag-transcript-resize):hover {
+      background: color-mix(in srgb, var(--cueflag-mark-edge) 12%, transparent);
+    }
+  }
+
+  .cueflag-transcript .cueflag-transcript-toggle:focus-visible {
+    outline-offset: -5px;
+  }
+
+  .cueflag-transcript .cueflag-transcript-retry {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: 1.3;
+    cursor: pointer;
+    margin: 0 1rem 0.75rem;
+  }
+
+  .cueflag-transcript :is(.cueflag-transcript-toggle, .cueflag-transcript-retry)[hidden] {
+    display: none;
+  }
+
+  .cueflag-transcript .cueflag-transcript-retry:hover {
+    border-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+
+  /* The text's own colour: the accent on a white page is about 2:1, and focus needs 3:1. */
+  .cueflag-transcript :is(button, input):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .cueflag-transcript-chevron {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    transition: rotate 0.26s ease;
+  }
+
+  .cueflag-transcript-toggle[aria-expanded="true"] .cueflag-transcript-chevron {
+    rotate: 180deg;
+  }
+
+  .cueflag-transcript-follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-block-size: 44px;
+    padding-inline: 1rem;
+    cursor: pointer;
+  }
+
+  /* Together, so on a phone they wrap to a line of their own. */
+  .cueflag-transcript-choices {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  .cueflag-transcript-choices > .cueflag-transcript-follow:not(:last-child) {
+    padding-inline-end: 0;
+  }
+
+  @media (width >= 23rem) {
+    .cueflag-transcript-choices > .cueflag-transcript-highlight {
+      padding-inline-start: 0;
+    }
+  }
+
+  .cueflag-transcript-follow[hidden] {
+    display: none;
+  }
+
+  .cueflag-transcript-follow input {
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    accent-color: var(--cueflag-mark-edge);
+  }
+
+  /*
+   * The status region is always in the page, so changes are announced; it's visually hidden
+   * ("Transcript loaded.") unless it holds a failure, which shows as text.
+   */
+  .cueflag-transcript-status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cueflag-transcript[data-cueflag-failed] .cueflag-transcript-status {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+
+  .cueflag-transcript-body {
+    position: relative; /* paragraphs' offsetTop is measured from the box */
+    box-sizing: border-box;
+    max-block-size: min(70vh, 36rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Following scrolls this box: nothing in it may anchor the page's scroll (see .cueflag). */
+    overflow-anchor: none;
+    /* scroll-behavior: auto is set unlayered, above. */
+    scroll-padding-block: 2rem;
+    padding: 0.75rem 1rem;
+    box-shadow: inset 0 8px 8px -8px rgb(0 0 0 / 0.35); /* set back under the bar */
+  }
+
+  /* Collapsed but found by find in page (until-found) it is still a block: with no height of its own. */
+  .cueflag-transcript-body[hidden] {
+    padding-block: 0;
+  }
+
+  /* The strip under the words: all of it drags, and the corner says so. */
+  .cueflag-transcript-resize {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    block-size: 1.5rem;
+    padding-inline: 0.5rem;
+    cursor: ns-resize;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .cueflag-transcript-resize[hidden] {
+    display: none;
+  }
+
+  .cueflag-transcript-resize[data-dragging] {
+    background: color-mix(in srgb, var(--cueflag-mark-edge) 12%, transparent);
+  }
+
+  .cueflag-transcript-resize:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  .cueflag-transcript-resize:dir(rtl) > svg {
+    scale: -1 1;
+  }
+
+  .cueflag + .cueflag-transcript {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  /*
+   * Under its player the box is one piece with it: no gap (the margin is set unlayered, above), and
+   * the player's lower corners are square. Not in the mini player, which has left it.
+   */
+  .cueflag:not([data-cueflag-stuck]):has(+ .cueflag-transcript:not([hidden])) media-container.media-skin:not(:fullscreen) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .cueflag-transcript-body[hidden]:not([hidden="until-found" i]) {
+    display: none;
+  }
+
+  .cueflag-transcript-body[aria-busy="true"] {
+    min-block-size: 4rem;
+  }
+
+  .cueflag-transcript-body[aria-busy="true"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 1.25rem;
+    inset-inline-start: calc(50% - 0.75rem);
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border: 2px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-block-start-color: var(--cueflag-mark-edge);
+    border-radius: 50%;
+    animation: cueflag-spin 0.8s linear infinite;
+  }
+
+  @keyframes cueflag-spin {
+    to { rotate: 360deg; }
+  }
+
+  .cueflag-transcript-para {
+    padding-inline-start: 0.6rem;
+    border-inline-start: 3px solid transparent;
+  }
+
+  .cueflag-transcript:not([data-cueflag-plain]) .cueflag-transcript-para.is-live {
+    border-inline-start-color: var(--cueflag-mark-edge);
+    background: color-mix(in srgb, var(--cueflag-accent, #f1a34a) 10%, transparent);
+  }
+
+  .cueflag-seg {
+    cursor: pointer;
+  }
+
+  .cueflag-transcript:not([data-cueflag-plain]) .cueflag-seg.is-on {
+    background: var(--cueflag-mark);
+    border-radius: 2px;
+  }
+
+  .cueflag-transcript-stamp {
+    margin: 0;
+    padding: 0 0.25em 0 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+    cursor: pointer;
+  }
+
+  .cueflag-transcript-stamp:focus-visible {
+    opacity: 1;
+  }
+
+  /* Margins: unlayered, above. The chapter heading keeps the theme's heading styles. */
+  .cueflag-transcript-speaker {
+    font-weight: 600;
+  }
+
+
+  cueflag-time {
+    cursor: pointer;
+  }
+
+  cueflag-time:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+
+  .cueflag-time-stamp {
+    margin: 0 0.3em 0 0;
+    padding: 0 0.4em;
+    border: 1px solid currentColor;
+    border-radius: 1em;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8em;
+    line-height: inherit;
+    vertical-align: baseline;
+    cursor: pointer;
+  }
+
+  .cueflag-time-stamp:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* A hidden stamp (stamp="hide") is still a tab stop: it shows when keyboard focus arrives. */
+  .cueflag-time-stamp-focus:not(:focus-visible) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cueflag-transcript-chevron {
+      transition: none;
+    }
+
+    /* Still busy, without the motion: a static ring. */
+    .cueflag-transcript-body[aria-busy="true"]::before {
+      animation: none;
+    }
+  }
+
+  /* Forced colours drop backgrounds: the live paragraph and piece keep system colours. */
+  @media (forced-colors: active) {
+    .cueflag-transcript-bar {
+      background: none;
+    }
+
+    .cueflag-transcript:not([data-cueflag-plain]) .cueflag-transcript-para.is-live {
+      border-inline-start-color: Highlight;
+    }
+
+    .cueflag-transcript:not([data-cueflag-plain]) .cueflag-seg.is-on {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    .cueflag-transcript :is(button, input):focus-visible,
+    .cueflag-time-stamp:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  @media print {
+    .cueflag-transcript [hidden] {
+      display: block;
+    }
+
+    .cueflag-transcript {
+      block-size: auto !important;
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .cueflag-transcript-body {
+      box-shadow: none;
+    }
+
+    .cueflag-transcript-bar,
+    .cueflag-transcript-resize,
+    .cueflag-transcript-retry {
+      display: none !important;
+    }
+
+    /* The fitted box's inline size would clip the printed words. */
+    .cueflag-transcript-body {
+      block-size: auto !important;
+      max-block-size: none !important;
+      overflow: visible;
+    }
+
+    .cueflag-transcript-body[aria-busy="true"]::before {
+      display: none;
+    }
+  }
+}
+
+/*
+ * The lesson-completion notice under a required video in a FluentCommunity lesson (Phase 3). It
+ * sits in FC's content, so it is unlayered, scoped to the portal and lifted above FC's paragraph
+ * rules. FC's --fcom-* variables carry the light and dark palettes; the fallbacks keep it readable
+ * without them. It wraps on narrow screens.
+ */
+.fluent_com .cueflag-fc-notice:not(#cueflag-reset) {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin-block: 0.75rem;
+  margin-inline: 0;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--fcom-primary-border, rgb(128 128 128 / 0.45));
+  border-radius: 6px;
+  background: var(--fcom-highlight-bg, var(--fcom-secondary-bg, rgb(128 128 128 / 0.1)));
+  color: var(--fcom-primary-text, inherit);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (forced-colors: active) {
+  .fluent_com .cueflag-fc-notice:not(#cueflag-reset) {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+
+/* Seconds mode (Phase 2): the numbers after the sentence, steady as they change. */
+.fluent_com .cueflag-fc-notice-progress:not(#cueflag-reset) {
+  font-variant-numeric: tabular-nums;
+}
+
+.fluent_com .cueflag-fc-notice-progress[hidden]:not(#cueflag-reset) {
+  display: none;
+}
+
+/*
+ * A signed player's "Session expired" notice (Phase 4, design §7), over the video and its controls
+ * in the player's <media-container>: the message and a Reload button. Dark and near-opaque whatever
+ * the frame or the page's colour scheme: white text on it is over 15:1. The button takes the accent
+ * (the default amber with black text is 9:1), is at least 44px tall, and has a two-tone focus ring.
+ * It wraps at 375px. Nothing moves, so there's nothing to turn off for reduced motion.
+ */
+@layer cueflag {
+  .cueflag .cueflag-expired {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    box-sizing: border-box;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    overflow: auto;
+    background: rgb(16 16 16 / 0.9);
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: none;
+    cursor: default;
+  }
+
+  .cueflag .cueflag-expired[hidden] {
+    display: none;
+  }
+
+  .cueflag .cueflag-expired-text {
+    max-inline-size: 32rem;
+    font-size: max(1rem, 1em);
+    overflow-wrap: anywhere;
+  }
+
+  .cueflag .cueflag-expired-reload {
+    box-sizing: border-box;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: var(--cueflag-accent, #f1a34a);
+    color: var(--cueflag-accent-text, #000);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cueflag .cueflag-expired-reload:focus {
+    outline: none;
+  }
+
+  .cueflag .cueflag-expired-reload:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(0 0 0 / 0.8);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .cueflag .cueflag-expired {
+      background: rgb(16 16 16);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cueflag .cueflag-expired {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .cueflag .cueflag-expired-reload {
+      border: 1px solid ButtonText;
+      background: ButtonFace;
+      color: ButtonText;
+    }
+
+    .cueflag .cueflag-expired-reload:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/*
+ * The resume chip (Phase 2, plan Q7): "Resumed at 12:34" and a "Start over" button, a small
+ * dark pill over the video's upper left, under the title and clear of the captions and the control
+ * bar (the search button is upper right), for 8 s after a resume. It is in the
+ * player's <media-container> (a role="status" region, so the text is read out). Dark and near-opaque
+ * whatever the frame or the page's colour scheme, as the "Session expired" notice is: white text on
+ * it is over 15:1. The button is at least 44px tall, takes the accent (default amber, black text,
+ * 9:1) and has a two-tone focus ring. It fades in and out over 0.2s (resume-chip.ts holds the
+ * same 200ms); with reduced motion it just appears and goes.
+ */
+@layer cueflag {
+  .cueflag .cueflag-resume {
+    position: absolute;
+    inset-inline-start: calc(var(--media-spacing) * 3);
+    inset-block-start: calc(var(--media-spacing) * 13);
+    z-index: 40;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--media-spacing) * 2);
+    max-inline-size: calc(100% - var(--media-spacing) * 6 - 3rem);
+    padding: calc(var(--media-spacing) * 1.5) calc(var(--media-spacing) * 2) calc(var(--media-spacing) * 1.5) calc(var(--media-spacing) * 3.5);
+    border-radius: 999px;
+    background: rgb(16 16 16 / 0.9);
+    color: #fff;
+    font-size: max(0.875rem, calc(var(--media-spacing) * 3.5));
+    line-height: 1.3;
+    text-shadow: none;
+    cursor: default;
+    opacity: 1;
+    transition: opacity 0.2s ease-out;
+    animation: cueflag-resume-in 0.2s ease-out;
+  }
+
+  .cueflag .cueflag-resume--leaving {
+    opacity: 0;
+  }
+
+  .cueflag .cueflag-resume-text {
+    overflow-wrap: anywhere;
+  }
+
+  .cueflag .cueflag-resume-start {
+    box-sizing: border-box;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0.25rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cueflag-accent, #f1a34a);
+    color: var(--cueflag-accent-text, #000);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cueflag .cueflag-resume-start:focus {
+    outline: none;
+  }
+
+  .cueflag .cueflag-resume-start:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(0 0 0 / 0.8);
+  }
+
+  @keyframes cueflag-resume-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cueflag .cueflag-resume {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .cueflag .cueflag-resume {
+      background: rgb(16 16 16);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cueflag .cueflag-resume {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .cueflag .cueflag-resume-start {
+      border: 1px solid ButtonText;
+      background: ButtonFace;
+      color: ButtonText;
+    }
+
+    .cueflag .cueflag-resume-start:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/*
+ * Live mode (mode="live"): the "LIVE" button, copied from the neutral live skin (the vendored skin.css
+ * is the on-demand one and has none). A dot, grey while behind the edge and red at it; pressing it
+ * catches up. --media-live-color is the neutral skin's own: its one value serves light and dark, as
+ * the controls are dark in both. Scoped to the live preset, so an on-demand player is untouched.
+ */
+@layer cueflag {
+  .cueflag .media-skin[data-preset='live-video'] {
+    --media-live-color: #f9423d;
+  }
+
+  @supports (color: oklch(0 0 0)) {
+    .cueflag .media-skin[data-preset='live-video'] {
+      --media-live-color: oklch(65% 0.22 27);
+    }
+  }
+
+  .cueflag .media-skin[data-preset='live-video'] .media-live-button {
+    align-items: center;
+    gap: calc(var(--media-spacing) * 1.5);
+    width: auto;
+    padding-inline: calc(var(--media-spacing) * 3);
+    padding-block: calc(var(--media-spacing) * 2);
+    font-size: calc(var(--media-spacing) * 2.75);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-flex !important;
+  }
+
+  .cueflag .media-skin[data-preset='live-video'] .media-live-button::before {
+    width: calc(var(--media-spacing) * 2);
+    height: calc(var(--media-spacing) * 2);
+    transition-property: background-color;
+    transition-duration: var(--media-duration);
+    transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    content: '';
+    background-color: currentColor;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .cueflag .media-skin[data-preset='live-video'] .media-live-button::before {
+      background-color: color-mix(in oklab, currentcolor 40%, transparent);
+    }
+  }
+
+  .cueflag .media-skin[data-preset='live-video'] .media-live-button[data-live-edge]::before {
+    background-color: var(--media-live-color);
+  }
+}
+
+/*
+ * The sticky mini player (Phase 2 Task 11; Q9, Q10, R8). While a player plays and scrolls under half
+ * out of view, sticky.ts sets data-cueflag-stuck on its wrapper, which keeps its place with the
+ * skin's own 16:9 (aspect-ratio below), so the page doesn't jump and a resize is followed. Only CSS changes: <video-player> becomes a fixed box
+ * at the bottom-inline-end corner. Nothing is moved in the DOM, so the media, tracks, transcript
+ * pairing and focus stay where they are. Logical properties make it the left corner in RTL.
+ *
+ * The title bar (sticky.ts makes it inside the wrapper, outside the skin) sits directly above the
+ * video, fixed with the same width, so it never covers the controls: its bottom edge is the video's
+ * top edge (the skin's container is 16:9). The mini player is 22rem wide, or 40vw on a viewport near
+ * the 640px floor, so the skin's own container queries drop what no longer fits (the ±10 s buttons
+ * under 26.5rem, captions and picture-in-picture buttons under 22.5rem and 20rem). Captions are the
+ * browser's own and scale with the video's height, so they shrink with it; the skin's under-42rem
+ * --media-caption-track-y (above) keeps them above its two-row control bar. To switch sticky off for one player (the FluentCommunity
+ * portal, if position: fixed turns out to be trapped by a transformed ancestor there), remove
+ * data-cueflag-sticky from its wrapper: sticky.ts watches it.
+ */
+@layer cueflag {
+  .cueflag .cueflag-sticky-bar {
+    display: none;
+  }
+
+  .cueflag[data-cueflag-stuck] {
+    --cueflag-sticky-width: min(22rem, 40vw);
+    --cueflag-sticky-gap: 1rem;
+    /* Above a theme's sticky header and most modals; a site can lower it. */
+    --cueflag-sticky-z: 99999;
+    /* The placeholder: <video-player> is out of flow now, and the skin's container is 16:9. */
+    aspect-ratio: 16 / 9;
+  }
+
+  .cueflag[data-cueflag-stuck] :is(video-player, live-video-player) {
+    position: fixed;
+    inset-block-end: var(--cueflag-sticky-gap);
+    inset-inline-end: var(--cueflag-sticky-gap);
+    inline-size: var(--cueflag-sticky-width);
+    max-inline-size: none;
+    z-index: var(--cueflag-sticky-z);
+    display: block;
+    overflow: hidden;
+    border-end-start-radius: 0.5rem;
+    border-end-end-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4);
+    animation: cueflag-stick-in 0.2s ease-out;
+  }
+
+  .cueflag[data-cueflag-stuck] .cueflag-sticky-bar {
+    position: fixed;
+    inset-block-end: calc(var(--cueflag-sticky-gap) + var(--cueflag-sticky-width) * 9 / 16);
+    inset-inline-end: var(--cueflag-sticky-gap);
+    inline-size: var(--cueflag-sticky-width);
+    z-index: var(--cueflag-sticky-z);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    border-start-start-radius: 0.5rem;
+    border-start-end-radius: 0.5rem;
+    background: rgb(16 16 16 / 0.95);
+    color: #fff;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    box-shadow: 0 -0.25rem 1rem rgb(0 0 0 / 0.35); /* upward only: it must not paint over the video's top edge */
+    animation: cueflag-stick-in 0.2s ease-out;
+  }
+
+  .cueflag .cueflag-sticky-back {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: 44px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .cueflag .cueflag-sticky-arrow {
+    flex: none;
+  }
+
+  .cueflag .cueflag-sticky-title {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cueflag .cueflag-sticky-close {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .cueflag .cueflag-sticky-back:hover,
+  .cueflag .cueflag-sticky-close:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .cueflag .cueflag-sticky-back:focus-visible,
+  .cueflag .cueflag-sticky-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 5px rgb(0 0 0 / 0.8);
+  }
+
+  @keyframes cueflag-stick-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cueflag[data-cueflag-stuck] :is(video-player, live-video-player),
+    .cueflag[data-cueflag-stuck] .cueflag-sticky-bar {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .cueflag[data-cueflag-stuck] .cueflag-sticky-bar {
+      background: rgb(16 16 16);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cueflag[data-cueflag-stuck] .cueflag-sticky-bar {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+}
+
+/* The title bar's buttons are in the theme's content: its unlayered button rules (Kadence's accent buttons) would beat the layer. */
+.cueflag .cueflag-sticky-bar :is(button):not(#cueflag-reset) {
+  all: revert-layer;
+}
+
+/* Printing: never stuck, the title bar gone, the placeholder's ratio released. */
+@media print {
+  .cueflag[data-cueflag-stuck]:not(#cueflag-reset) {
+    aspect-ratio: auto !important;
+  }
+
+  .cueflag[data-cueflag-stuck] :is(video-player, live-video-player):not(#cueflag-reset) {
+    position: static !important;
+    inline-size: auto !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .cueflag .cueflag-sticky-bar:not(#cueflag-reset) {
+    display: none !important;
+  }
+}
+
+/*
+ * YouTube and Vimeo with their own controls (U-13): nothing of Cueflag's is in front of the service's
+ * player. Until the viewer plays the video the frame is empty, and a start button fills it. YouTube
+ * asks for at least 200 x 200 px. The chapters, and the note that a video resumed, go under it.
+ */
+@layer cueflag {
+  .cueflag media-container.cueflag-embed {
+    min-block-size: 200px;
+  }
+
+  /* With the service's controls or Cueflag's: by itself, each is 300 px wide. */
+  .cueflag media-container :is(youtube-video, vimeo-video) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  .cueflag .cueflag-embed-start {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: #16181c;
+    color: #fff;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .cueflag .cueflag-embed-picture {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  .cueflag .cueflag-embed-title {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    padding: 0.9rem 1.1rem 2.5rem;
+    background: linear-gradient(rgb(0 0 0 / 0.75), rgb(0 0 0 / 0));
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  }
+
+  .cueflag .cueflag-embed-play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    border-radius: 50%;
+    background: var(--cueflag-accent, #f1a34a);
+    color: var(--cueflag-accent-text, #000);
+    box-shadow: 0 2px 16px rgb(0 0 0 / 0.45);
+    transition: scale 0.15s ease-out;
+  }
+
+  .cueflag .cueflag-embed-play svg {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  .cueflag .cueflag-embed-start:hover .cueflag-embed-play {
+    scale: 1.06;
+  }
+
+  .cueflag .cueflag-embed-start:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    box-shadow: inset 0 0 0 9px rgb(0 0 0 / 0.8);
+  }
+
+  .cueflag > .cueflag-resume {
+    position: static;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-block-start: 0.5rem;
+    padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .cueflag .cueflag-embed-failed {
+    position: absolute;
+    inset-inline: 1rem;
+    inset-block-end: 1rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: rgb(0 0 0 / 0.85);
+    color: #fff;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .cueflag-embed-chapters {
+    margin-block: 0.75rem;
+  }
+
+  .cueflag-embed-chapters cueflag-time {
+    cursor: pointer;
+  }
+
+  .cueflag-embed-chapters .cueflag-time-stamp {
+    min-inline-size: 4.25em;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cueflag .cueflag-embed-play {
+      transition: none;
+    }
+  }
+}
+
+/*
+ * A playlist (U-14): the player, and beside it, or under it where there's no room, the list. The list
+ * is as tall as a 16:9 player there, and scrolls.
+ */
+.cueflag-playlist {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  --cueflag-list: 20rem;
+}
+
+.cueflag-playlist-item[hidden],
+.cueflag-playlist-seen[hidden] {
+  display: none;
+}
+
+.cueflag-playlist-players > .cueflag-playlist-item > * {
+  margin-block-start: 0;
+}
+
+.cueflag-playlist-side {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-block-size: 26rem;
+  margin-block-start: 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.cueflag-playlist-side > .cueflag-playlist-head {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  line-height: 1.35;
+}
+
+.cueflag-playlist-title {
+  font-weight: 600;
+}
+
+.cueflag-playlist-side > .cueflag-playlist-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cueflag-playlist-count,
+.cueflag-playlist-time {
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.cueflag-playlist-side > ol.cueflag-playlist-list {
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cueflag-playlist-side > ol.cueflag-playlist-list > li {
+  margin: 0;
+  padding: 0;
+}
+
+/* The :not(#…) lifts these above a theme's own button rules, as above. */
+.cueflag-playlist-side button.cueflag-playlist-pick:not(#cueflag-reset) {
+  all: unset;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  gap: 0.15rem 0.5rem;
+  align-items: baseline;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.cueflag-playlist-side button.cueflag-playlist-pick:not(#cueflag-reset):hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.cueflag-playlist-side button.cueflag-playlist-pick:not(#cueflag-reset)[aria-current] {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  box-shadow: inset 4px 0 0 var(--cueflag-accent, currentColor);
+}
+
+.cueflag-playlist-side button.cueflag-playlist-pick:not(#cueflag-reset)[aria-current] .cueflag-playlist-name {
+  font-weight: 600;
+}
+
+.cueflag-playlist-side button.cueflag-playlist-pick:not(#cueflag-reset):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.cueflag-playlist-number {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.cueflag-playlist-name {
+  overflow-wrap: anywhere;
+}
+
+.cueflag-playlist-seen {
+  grid-column: 2;
+  font-size: 0.8em;
+}
+
+.cueflag-playlist-seen::before {
+  content: "✓ " / "";
+}
+
+/* How much of it has been watched. */
+.cueflag-playlist-pick[style*="--cueflag-watched"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background: var(--cueflag-accent, currentColor);
+  transform: scaleX(var(--cueflag-watched));
+  transform-origin: left;
+}
+
+.cueflag-playlist-pick[style*="--cueflag-watched"]:dir(rtl)::after {
+  transform-origin: right;
+}
+
+@container (min-width: 46rem) {
+  .cueflag-playlist-players {
+    inline-size: calc(100% - var(--cueflag-list) - 1rem);
+  }
+
+  .cueflag-playlist-side {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: var(--cueflag-list);
+    block-size: calc((100cqi - var(--cueflag-list) - 1rem) * 9 / 16);
+    max-block-size: none;
+    margin: 0;
+  }
+}
+
+/* The skin's hairline border is drawn over the video: nothing is, on the service's own player. */
+.cueflag media-container.cueflag-embed::after {
+  content: none;
+}
+
+/* Not in the layer: a theme's own list styles would win. */
+nav.cueflag-embed-chapters > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav.cueflag-embed-chapters > ol > li {
+  margin: 0;
+  padding: 0.25rem 0;
+}

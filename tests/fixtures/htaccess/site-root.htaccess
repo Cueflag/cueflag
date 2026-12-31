@@ -1,0 +1,109 @@
+# BEGIN xSpeed Static Cache
+# The directives (lines) between "BEGIN xSpeed Static Cache" and "END xSpeed Static Cache" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_METHOD} ^GET$
+  RewriteCond %{QUERY_STRING} ^$
+  RewriteCond %{HTTP_ACCEPT} !markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !(^|\s|,)application/([\w!#\$&-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,) [NC]
+  RewriteCond %{HTTP:Content-Type} !(^|\s|,)application/([\w!#\$&-\^\.\+]+\+)?json(\+oembed)?($|\s|;|,) [NC]
+  RewriteCond %{HTTP_COOKIE} !(wordpress_logged_in|comment_author|wp\-postpass_|wordpress_no_cache|wp\-postpass|edd_items_in_cart|woocommerce_items_in_cart|fct_cart_hash|comment_|woocommerce_|wordpress|xf_|edd_|jetpack|yith_wcwl_session_|yith_wrvp_|wpsc_|ecwid|ec_|bookly) [NC]
+  RewriteCond %{REQUEST_URI} ^(.*?)/?$
+  RewriteCond %{DOCUMENT_ROOT}/wp-content/cache/xspeed-static/%{HTTP_HOST}%1/index.html -f
+  RewriteRule ^ /wp-content/cache/xspeed-static/%{HTTP_HOST}%1/index.html [E=XSPEED_STATIC_HIT:1,L]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header always set X-XSpeed-Cache "HIT (static)"
+    Header always set X-XSpeed-Rules "00000000" env=XSPEED_STATIC_HIT
+    Header always set X-XSpeed-Rules "00000000" env=REDIRECT_XSPEED_STATIC_HIT
+  </FilesMatch>
+</IfModule>
+# END xSpeed Static Cache
+
+# BEGIN Security plugin
+
+#BASIC ID=1
+RedirectMatch 403 \.(htaccess|htpasswd|errordocs|logs)$
+ServerSignature Off
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^readme\.html$ index.php?blocked=101 [L,QSA]
+  RewriteRule ^license\.txt$ index.php?blocked=102 [L,QSA]
+  RewriteRule ^wp-config\.php$ index.php?blocked=103 [L,QSA]
+</IfModule>
+
+#BASIC
+
+#BLOCK WP FILE ACCESS  ID=2
+
+# Block the include-only files.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^wp-admin/includes/ index.php?blocked=201 [NC,L]
+  RewriteRule ^wp-includes/.*\.php$ index.php?blocked=202 [NC,L]
+  RewriteRule ^wp-content/uploads/(.*).php$ index.php?blocked=202 [NC,L]
+  RewriteRule ^wp-includes/js/tinymce/langs/.+.php index.php?blocked=203 [NC,L]
+  RewriteRule ^wp-includes/theme-compat/ index.php?blocked=204 [NC,L]
+</IfModule>
+
+#BLOCK WP FILE ACCESS
+
+#BLOCK DEBUG LOG ACCESS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^debug\.log$ index.php?blocked=502 [L,QSA]
+</IfModule>
+
+#BLOCK DEBUG LOG ACCESS
+
+#DISABLE INDEX VIEWS
+Options -Indexes
+
+#DISABLE INDEX VIEWS
+
+#FORBID PROXY COMMENT POSTING ID=7
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_METHOD} ^POST
+  RewriteCond %{HTTP:VIA} !^$ [OR]
+  RewriteCond %{HTTP:FORWARDED} !^$ [OR]
+  RewriteCond %{HTTP:USERAGENT_VIA} !^$ [OR]
+  RewriteCond %{HTTP:X_FORWARDED_FOR} !^$ [OR]
+  RewriteCond %{HTTP:X_FORWARDED_HOST} !^$ [OR]
+  RewriteCond %{HTTP:PROXY_CONNECTION} !^$ [OR]
+  RewriteCond %{HTTP:XPROXY_CONNECTION} !^$ [OR]
+  RewriteCond %{HTTP:HTTP_PC_REMOTE_ADDR} !^$ [OR]
+  RewriteCond %{HTTP:HTTP_CLIENT_IP} !^$
+  RewriteRule wp-comments-post\.php index.php?blocked=7 [NC]
+</IfModule>
+
+#FORBID PROXY COMMENT POSTING
+
+#WPSCAN ID=19
+<IfModule mod_rewrite.c>
+  RewriteEngine on
+  RewriteRule ^(.*)/plugins/(.*)readme\.(txt|html)$ index.php?blocked=19 [NC,L] 
+</IfModule>
+
+#WPSCAN
+
+# END Security plugin
+
+# BEGIN WordPress
+# The directives (lines) between "BEGIN WordPress" and "END WordPress" are
+# dynamically generated, and should only be modified via WordPress filters.
+# Any changes to the directives between these markers will be overwritten.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress

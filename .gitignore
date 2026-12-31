@@ -1,0 +1,14 @@
+refs/
+.DS_Store
+node_modules/
+vendor/
+archives/
+cueflag/assets/build/
+.phpunit.cache/
+test-results/
+playwright-report/
+coverage/
+blob-report/
+playwright/.cache/
+*.log
+.env*

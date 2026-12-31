@@ -1,0 +1,19 @@
+# Source: WordPress core, wp-admin/includes/network.php network_step2() (github.com/WordPress/WordPress,
+# master, 2026-12-02): the .htaccess for a subdomain network at the domain root ($base "/",
+# $subdir_match "", no ms_files_rewriting), inside WordPress's markers.
+# BEGIN WordPress
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+
+# add a trailing slash to /wp-admin
+RewriteRule ^wp-admin$ wp-admin/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^(wp-(content|admin|includes).*) $1 [L]
+RewriteRule ^(.*\.php)$ $1 [L]
+RewriteRule . index.php [L]
+# END WordPress

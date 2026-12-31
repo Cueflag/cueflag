@@ -1,0 +1,19 @@
+﻿WEBVTT - notes
+
+NOTE This is a comment --- not a cue
+
+STYLE
+::cue { color: yellow }
+
+intro
+00:00.000 --> 00:02.500
+<v Blaine Moore>Welcome, everybody — it’s “Hot Seats” day.
+
+00:02.600 --> 00:05.000
+<v Blaine Moore>Let’s start.
+
+00:09.000 --> 00:11.000
+<v.loud Dana>>> Thanks, Blaine.
+
+01:00:00.000 --> 01:00:01.000
+<c.yellow>Late</c> &lt;cue&gt;

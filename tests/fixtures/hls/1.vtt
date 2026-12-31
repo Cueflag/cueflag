@@ -1,0 +1,11 @@
+WEBVTT
+X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:900000
+
+3
+00:00:28.140 --> 00:00:31.100
+This line crosses the boundary.
+
+4
+00:00:31.100 --> 00:00:33.680 align:start position:10%
+A <i>few</i> resources &amp; a worksheet,
+spread over two lines.

@@ -1,0 +1,14 @@
+{
+  "playback_id": "abc123",
+  "chapters": [ { "time": 0, "title": "Introduction" }, { "time": 15, "title": "News & <Notes>" } ],
+  "paragraphs": [
+    { "id": 0, "time": 0, "speaker": "Blaine Moore", "chapter": "Introduction",
+      "text": "Welcome, everybody — it’s “Hot Seats” day. Let’s start with backups.",
+      "segments": [ { "t": 0, "end": 4.766, "s": 0, "e": 43 }, { "t": 4.767, "end": 9.926, "s": 43, "e": 68 } ] },
+    { "id": 1, "time": 15.2, "speaker": "Blaine Moore", "chapter": "News & <Notes>",
+      "text": "This paragraph was edited after its cue points were made.",
+      "segments": [ { "t": 15.2, "end": 18, "s": 0, "e": 30 }, { "t": 18.1, "end": 21, "s": 30, "e": 70 } ] },
+    { "id": 2, "time": 21.5, "speaker": "Dana", "chapter": "News & <Notes>",
+      "text": "[gallery] is not a shortcode here.", "segments": [] }
+  ]
+}

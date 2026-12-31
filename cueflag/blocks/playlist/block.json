@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cueflag/playlist",
+  "title": "Cueflag Playlist",
+  "category": "media",
+  "icon": "playlist-video",
+  "description": "Several videos in one place: a Cueflag player, and a list to choose from.",
+  "keywords": [ "video", "playlist", "course", "series" ],
+  "textdomain": "cueflag",
+  "allowedBlocks": [ "cueflag/player" ],
+  "usesContext": [ "postId", "postType", "queryId" ],
+  "attributes": {
+    "title": { "type": "string", "default": "" },
+    "next": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": [ "wide", "full" ] },
+  "editorScript": "file:./editor.js",
+  "render": "file:./render.php"
+}
