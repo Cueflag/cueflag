@@ -92,7 +92,7 @@
 	/** What a YouTube or Vimeo video does differently, for the author. */
 	function embedNote( kind, i18n ) {
 		const __ = i18n.__;
-		return 'youtube' === kind ? __( 'Plays in YouTube’s own player: Cueflag’s controls, search and mini player aren’t shown over it, and it never counts toward lesson completion.', 'cueflag' )
+		return 'youtube' === kind ? __( 'Plays in YouTube’s own player: Cueflag’s controls, search, and mini player aren’t shown over it, and it never counts toward lesson completion.', 'cueflag' )
 			: 'vimeo-framed' === kind ? __( 'Plays with Vimeo’s own controls: only a video on a paid Vimeo plan can have Cueflag’s.', 'cueflag' ) : '';
 	}
 	/** PHP's strlen(): a string's length in UTF-8 bytes. */

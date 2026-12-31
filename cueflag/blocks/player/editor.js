@@ -638,7 +638,7 @@
 					} ),
 					! skipped && row.custom && text( {
 						label: __( 'Language code', 'cueflag' ), disabled: sending,
-						help: __( 'A code such as en, pt-BR or es-419.', 'cueflag' ),
+						help: __( 'A code such as en, pt-BR, or es-419.', 'cueflag' ),
 						value: row.typed, onChange: ( v ) => onChange( row.key, helpers.typedLanguageChange( v ) ),
 					} ),
 					! skipped && el( CheckboxControl, {
@@ -1142,7 +1142,7 @@
 				},
 			} ),
 			typing && helpers.fieldNameRefused( attribute, source ) && el( Notice, { status: 'error', isDismissible: false },
-				__( 'Cueflag can’t read a field with this name. Use the field’s name, not its label or key: letters, numbers, _ and - only, not starting with _ or field_.', 'cueflag' ) )
+				__( 'Cueflag can’t read a field with this name. Use the field’s name, not its label or key: letters, numbers, _, and - only, not starting with _ or field_.', 'cueflag' ) )
 		);
 	}
 
@@ -1857,7 +1857,7 @@
 			const thumb = previewImage( a.poster, id, signed );
 			const rowImage = thumb || ( atEmbed && atEmbed.thumbnail ) || ( elsewhere && elsewhere.thumbnail ) || '';
 
-			let instructions = __( 'Add a Mux playback ID, or a link to a video: a Bunny Stream, YouTube or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm or .m3u8 file.', 'cueflag' );
+			let instructions = __( 'Add a Mux playback ID, or a link to a video: a Bunny Stream, YouTube, or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm, or .m3u8 file.', 'cueflag' );
 			if ( id ) {
 				instructions = summary( id, a.chapters );
 			} else if ( embed ) {
@@ -1870,7 +1870,7 @@
 			} else if ( entered && helpers.isBunnyEmbed( a.playbackId ) ) {
 				instructions = __( 'This Bunny link doesn’t say which pull zone the video is in. Add the zone under Settings → Cueflag → Other sources, or paste the video’s HLS playlist URL. Until then visitors would see “This video is unavailable”.', 'cueflag' );
 			} else if ( entered ) {
-				instructions = __( 'Not a Mux playback ID or a link Cueflag can play; visitors would see “This video is unavailable”. Links must be https, to an .mp4, .m4v, .mov, .webm or .m3u8 file or a Bunny Stream, YouTube or Vimeo video.', 'cueflag' );
+				instructions = __( 'Not a Mux playback ID or a link Cueflag can play; visitors would see “This video is unavailable”. Links must be https, to an .mp4, .m4v, .mov, .webm, or .m3u8 file or a Bunny Stream, YouTube, or Vimeo video.', 'cueflag' );
 			}
 
 			if ( ( id || elsewhere ) && namesTranscript( a.transcript ) ) {
@@ -1959,7 +1959,7 @@
 						// Hidden, not cleared: a saved title is still Mux Data's video title.
 						( inPlaylist || titleFieldVisible( a.titleDisplay, site.title_display, !! elsewhere ) ) && text( {
 							label: __( 'Title', 'cueflag' ),
-							help: inPlaylist ? __( 'Shown in the playlist. Blank = “Video 1”, “Video 2” and so on.', 'cueflag' ) : ! neverMux && ! a.title.trim() ? __( 'Falls back to the Mux title.', 'cueflag' ) : undefined,
+							help: inPlaylist ? __( 'Shown in the playlist. Blank = “Video 1”, “Video 2”, and so on.', 'cueflag' ) : ! neverMux && ! a.title.trim() ? __( 'Falls back to the Mux title.', 'cueflag' ) : undefined,
 							value: a.title, onChange: ( v ) => set( { title: v } ),
 						} ),
 						text( {
@@ -2010,7 +2010,7 @@
 					} ),
 					visible.mode && select( {
 						label: __( 'Stream type', 'cueflag' ),
-						help: __( 'Live is for a Mux live stream’s playback ID. Live players have no chapters, search or transcript.', 'cueflag' ),
+						help: __( 'Live is for a Mux live stream’s playback ID. Live players have no chapters, search, or transcript.', 'cueflag' ),
 						value: a.mode,
 						options: [ { label: __( 'On demand', 'cueflag' ), value: '' }, { label: __( 'Live', 'cueflag' ), value: 'live' } ],
 						onChange: ( v ) => set( { mode: v } ),

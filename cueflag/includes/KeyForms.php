@@ -119,7 +119,7 @@ final class KeyForms {
 		echo '<details><summary>' . esc_html__( 'Remove the saved key', 'cueflag' ) . '</summary>';
 		if ( ! self::in_config( $service ) && ! self::in_filter( $service ) ) {
 			echo '<p>' . esc_html( array(
-				Keys::MUX_TOKEN   => __( 'Without it, Mux videos can’t be browsed, uploaded or captioned from WordPress, and Cueflag can’t look up which ones are signed: a signed video whose block doesn’t have “Signed playback” ticked stops playing. Others go on.', 'cueflag' ),
+				Keys::MUX_TOKEN   => __( 'Without it, Mux videos can’t be browsed, uploaded, or captioned from WordPress, and Cueflag can’t look up which ones are signed: a signed video whose block doesn’t have “Signed playback” ticked stops playing. Others go on.', 'cueflag' ),
 				Keys::MUX_SIGNING => __( 'Without it, signed Mux videos stop playing on this site.', 'cueflag' ),
 				Keys::BUNNY_API   => __( 'Without it, Bunny videos can’t be browsed or uploaded from WordPress. Players go on working.', 'cueflag' ),
 				Keys::BUNNY_TOKEN => __( 'Without it, videos in a private Bunny library stop playing on this site.', 'cueflag' ),

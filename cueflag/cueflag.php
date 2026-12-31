@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cueflag
  * Plugin URI:        https://github.com/cueflag/cueflag
- * Description:       A Video.js 10 player for Mux, Bunny Stream, YouTube, Vimeo and video files, with playlists, chapters, captions, search, transcripts and settings.
+ * Description:       A Video.js 10 player for Mux, Bunny Stream, YouTube, Vimeo, and video files, with playlists, chapters, captions, search, transcripts, and settings.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      8.2

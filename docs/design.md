@@ -4,7 +4,7 @@ For people who want to change the code. [The manual](../cueflag/docs/manual.md) 
 
 ## What it is for
 
-One player for a WordPress site's long videos, in posts, pages, templates and lessons. It renders a player, its transcript and its search, remembers progress, and says who may watch. It isn't a membership plugin, a course plugin or a video host: it asks them, through filters.
+One player for a WordPress site's long videos, in posts, pages, templates, and lessons. It renders a player, its transcript, and its search, remembers progress, and says who may watch. It isn't a membership plugin, a course plugin, or a video host: it asks them, through filters.
 
 ## From a block to a player
 
@@ -21,7 +21,7 @@ The skin starts as Video.js's own, imported by `bin/import-skin.mjs` and then ed
 - **Fail closed.** A video known to be private is never given a plain address. With no usable key, it says it is unavailable.
 - **Signed links are made on the server**, for one video and a few hours, and only after `Access` agrees. The browser asks again before they end, and `Access` is asked again.
 - **The post's author counts.** A signed video plays only in a post whose author has the role set in Settings. Otherwise anyone who can write a draft could play any video whose ID they know.
-- **References, not IDs.** The browser asks for a transcript, search or progress with a sealed reference (`Ref`) that the server made. It names the video, the post and who it was made for, so it can't be edited to name another.
+- **References, not IDs.** The browser asks for a transcript, search, or progress with a sealed reference (`Ref`) that the server made. It names the video, the post, and who it was made for, so it can't be edited to name another.
 - **Pages with a private video are never page-cached**, nor is a page whose video might be private but hasn't been looked up yet.
 - **Everything another plugin's callback returns is checked.** Access needs a literal `true`. A callback that throws counts as "no", and is logged by its class only.
 
@@ -33,7 +33,7 @@ In order: a filter (`cueflag_mux_credentials`, `cueflag_signer`, `cueflag_bunny_
 
 ## Other companies' servers
 
-- Nothing on a page view waits for one. Titles, lengths and policies are looked up in the background and cached. Until then the page does without.
+- Nothing on a page view waits for one. Titles, lengths, and policies are looked up in the background and cached. Until then the page does without.
 - `Fetch` gets caption and transcript files. It takes only public `https` addresses, checks them against the addresses DNS gives, follows no redirects, and stops at a size and a time limit.
 - What a service says is never shown or logged. Cueflag has its own sentence for each kind of failure.
 

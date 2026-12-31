@@ -68,7 +68,7 @@ final class AcfVideoField extends \acf_field {
 		if ( true !== $valid || ! is_scalar( $value ) || '' === trim( (string) $value ) || '' !== self::clean( $value ) ) {
 			return $valid;
 		}
-		return __( 'That isn’t a Mux playback ID or a link to a video Cueflag can play: a Bunny Stream link, or an https link to an .mp4, .m4v, .mov, .webm or .m3u8 file.', 'cueflag' );
+		return __( 'That isn’t a Mux playback ID or a link to a video Cueflag can play: a Bunny Stream link, or an https link to an .mp4, .m4v, .mov, .webm, or .m3u8 file.', 'cueflag' );
 	}
 
 	/** acf/update_value: only what clean() makes of it is ever stored. */

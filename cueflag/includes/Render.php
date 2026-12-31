@@ -832,7 +832,7 @@ final class Render {
 				return __( 'Cueflag: this Bunny link doesn’t name its pull zone. Add the zone under Settings → Cueflag → Other sources, or paste the video’s HLS playlist URL instead.', 'cueflag' );
 			}
 		}
-		return __( 'Cueflag: no valid video. Use a Mux playback ID, a stream.mux.com URL, a Bunny Stream, YouTube or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm or .m3u8 file.', 'cueflag' );
+		return __( 'Cueflag: no valid video. Use a Mux playback ID, a stream.mux.com URL, a Bunny Stream, YouTube, or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm, or .m3u8 file.', 'cueflag' );
 	}
 
 	/**

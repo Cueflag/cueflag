@@ -1,13 +1,13 @@
 # Contributing
 
-Bug reports, fixes and translations are welcome.
+Bug reports, fixes, and translations are welcome.
 
 ## Reporting a bug
 
 Say what you did, what you expected, and what happened instead. These help most:
 
-- The versions of WordPress, PHP and Cueflag, and the browser.
-- Where the video is: Mux, Bunny, YouTube, Vimeo or a file.
+- The versions of WordPress, PHP, and Cueflag, and the browser.
+- Where the video is: Mux, Bunny, YouTube, Vimeo, or a file.
 - Your page cache and membership plugins, if any.
 - Anything in the browser's console, or the PHP error log, that names Cueflag.
 
@@ -21,7 +21,7 @@ Open an issue first. Cueflag stays small on purpose, and it is no fun to turn do
 
 1. Build it and run the tests, as in the [README](README.md).
 2. Add a test that fails without your change.
-3. Run `composer test`, `npm test` and `npm run typecheck`.
+3. Run `composer test`, `npm test`, and `npm run typecheck`.
 4. If you added or updated a library, run `npm run build` and `node bin/licenses.mjs`.
 5. Say what changed, for someone who uses the plugin, under "Unreleased" in `CHANGELOG.md`, and update `cueflag/docs/manual.md` when it says otherwise.
 

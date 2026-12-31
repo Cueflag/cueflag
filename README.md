@@ -1,6 +1,6 @@
 # Cueflag
 
-A WordPress video player for long videos that people come back to: lessons, talks, webinars. It has chapters, search inside the video, a transcript that follows along, and it remembers where each viewer stopped. It plays videos from Mux, Bunny Stream, YouTube, Vimeo and plain files. (Bunny is experimental: it hasn't been used with many real libraries yet.)
+A WordPress video player for long videos that people come back to: lessons, talks, webinars. It has chapters, search inside the video, a transcript that follows along, and it remembers where each viewer stopped. It plays videos from Mux, Bunny Stream, YouTube, Vimeo, and plain files. (Bunny is experimental: it hasn't been used with many real libraries yet.)
 
 - **Using it:** [the manual](cueflag/docs/manual.md)
 - **How it works inside:** [docs/design.md](docs/design.md)
@@ -38,7 +38,7 @@ bin/link.sh "/path/to/wordpress"
 | `cueflag/blocks/` | The block editor's scripts, in plain JavaScript. |
 | `src/` | The player's scripts and styles, in TypeScript. |
 | `tests/php`, `tests/js` | Unit tests. |
-| `bin/` | Small tools for the skin, the licenses and releases. |
+| `bin/` | Small tools for the skin, the licenses, and releases. |
 
 ## Test it
 

@@ -4,7 +4,7 @@
 
 Please don't open a public issue. On this repository's **Security** tab, choose **Report a vulnerability**. Only the maintainers see it.
 
-Say what someone could do, the steps, and the version. Don't include real keys, tokens or members' data. Expect a first answer within a week.
+Say what someone could do, the steps, and the version. Don't include real keys, tokens, or members' data. Expect a first answer within a week.
 
 Only the latest version gets fixes.
 

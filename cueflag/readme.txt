@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A video player for lessons, talks and webinars: chapters, search inside the video, and a transcript that follows along.
+A video player for lessons, talks, and webinars: chapters, search inside the video, and a transcript that follows along.
 
 == Description ==
 
@@ -22,7 +22,7 @@ Cueflag plays your videos in a modern player (Video.js 10) made for long videos 
 * **Private videos** with Mux's signed playback or a private Bunny library: links that end after a few hours and renew while the video plays.
 * **Uploads from the block editor** to Mux or Bunny, with captions.
 
-It plays videos from Mux (including live streams), Bunny Stream, YouTube and Vimeo, and from the address of an .mp4, .webm or .m3u8 file. Bunny support is experimental: it is built from Bunny's documentation and hasn't been used with many real libraries yet. Please report what doesn't work.
+It plays videos from Mux (including live streams), Bunny Stream, YouTube, and Vimeo, and from the address of an .mp4, .webm, or .m3u8 file. Bunny support is experimental: it is built from Bunny's documentation and hasn't been used with many real libraries yet. Please report what doesn't work.
 
 Add a player with the "Cueflag Player" block, or a shortcode:
 
@@ -44,15 +44,15 @@ Public videos need no key. Browsing your Mux or Bunny library, uploading, and pr
 
 = Do I need a Mux account? =
 
-No. Mux is one of the places a video can be. A link to a video file, or to a video on Bunny Stream, YouTube or Vimeo, works too.
+No. Mux is one of the places a video can be. A link to a video file, or to a video on Bunny Stream, YouTube, or Vimeo, works too.
 
 = Where does the transcript come from? =
 
-From the video's captions. You can also give a player a transcript file of its own (.vtt, .srt or .json). YouTube and Vimeo don't share their captions, so videos there need a file.
+From the video's captions. You can also give a player a transcript file of its own (.vtt, .srt, or .json). YouTube and Vimeo don't share their captions, so videos there need a file.
 
 = Can members-only videos stay private? =
 
-Yes, with signed playback at Mux, or a private Bunny Stream library. Cueflag plays such a video only in a post by an Editor or Administrator (you can lower the role), and for whoever may see that page, so protect the page with your membership plugin. YouTube videos, Vimeo videos and plain files can't be made private this way.
+Yes, with signed playback at Mux, or a private Bunny Stream library. Cueflag plays such a video only in a post by an Editor or Administrator (you can lower the role), and for whoever may see that page, so protect the page with your membership plugin. YouTube videos, Vimeo videos, and plain files can't be made private this way.
 
 = What does it save about my viewers? =
 
@@ -66,17 +66,17 @@ YouTube allows nothing on top of its player, so it keeps its own controls. The c
 
 Cueflag shows videos kept at other companies. Which of these it contacts depends only on the videos you add and the keys you set up. Each receives the visitor's IP address and browser details, as any website does.
 
-**Mux** (videos, pictures, captions, live streams, uploads). When a page has a Mux video, the visitor's browser loads the picture, captions and video from Mux (mux.com), and your server gets the video's captions from there for the transcript and search. With a Mux API token, your server asks Mux about your videos, and the block editor can send it a video file that you choose. [Terms](https://www.mux.com/terms), [privacy](https://www.mux.com/privacy).
+**Mux** (videos, pictures, captions, live streams, uploads). When a page has a Mux video, the visitor's browser loads the picture, captions, and video from Mux (mux.com), and your server gets the video's captions from there for the transcript and search. With a Mux API token, your server asks Mux about your videos, and the block editor can send it a video file that you choose. [Terms](https://www.mux.com/terms), [privacy](https://www.mux.com/privacy).
 
 **Mux Data** (viewing statistics, off unless you turn it on). While a Mux video plays, the visitor's browser sends Mux (litix.io) the page's address, the video, what the player does, and a random or anonymous viewer ID. A setting makes it wait for the visitor's consent. Same terms as Mux.
 
 **Bunny Stream** (videos, pictures, captions, uploads). The visitor's browser loads the video from your Bunny library (b-cdn.net). With an API key, your server asks Bunny (video.bunnycdn.com) about your videos, and the block editor can send it a video file that you choose. [Terms](https://bunny.net/tos/), [privacy](https://bunny.net/privacy/).
 
-**YouTube.** The picture may load from i.ytimg.com before the video is played (a setting turns that off). YouTube's own player loads, from youtube-nocookie.com and youtube.com, when the visitor presses play. Your server asks YouTube for the video's title, picture and length. [Terms](https://www.youtube.com/t/terms), [privacy](https://policies.google.com/privacy).
+**YouTube.** The picture may load from i.ytimg.com before the video is played (a setting turns that off). YouTube's own player loads, from youtube-nocookie.com and youtube.com, when the visitor presses play. Your server asks YouTube for the video's title, picture, and length. [Terms](https://www.youtube.com/t/terms), [privacy](https://policies.google.com/privacy).
 
 **Vimeo.** The same: the picture from i.vimeocdn.com, then Vimeo's player from player.vimeo.com, with its "do not track" setting, when the visitor presses play. Your server asks vimeo.com about the video. [Terms](https://vimeo.com/terms), [privacy](https://vimeo.com/privacy).
 
-A link to a video, captions or transcript file at any other address is loaded from there.
+A link to a video, captions, or transcript file at any other address is loaded from there.
 
 == Source code ==
 

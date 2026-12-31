@@ -5,7 +5,7 @@
   "title": "Cueflag Player",
   "category": "media",
   "icon": "video-alt3",
-  "description": "A video in the Cueflag player, with chapters, search and a transcript.",
+  "description": "A video in the Cueflag player, with chapters, search, and a transcript.",
   "keywords": [ "video", "mux", "chapters", "transcript", "search" ],
   "textdomain": "cueflag",
   "attributes": {

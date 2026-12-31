@@ -28,11 +28,11 @@ final class Privacy {
 		$keep = (int) $s['progress_keep'];
 		$html = '<p class="privacy-policy-tutorial">' . esc_html__( 'This follows your Cueflag settings now. If your members can’t open their WordPress profile, name the page where you put the Cueflag Watch History block instead. Leave out the video services your site doesn’t use, and check what each service says about its own use of data.', 'cueflag' ) . '</p>';
 
-		$browser = __( 'When you watch a video on this site, your browser may remember where you stopped, which parts you watched, and the playback speed, captions and transcript choices you made. This stays in your browser until you clear it.', 'cueflag' );
+		$browser = __( 'When you watch a video on this site, your browser may remember where you stopped, which parts you watched, and the playback speed, captions, and transcript choices you made. This stays in your browser until you clear it.', 'cueflag' );
 		$html   .= '<h3>' . esc_html__( 'Videos', 'cueflag' ) . '</h3><p>' . esc_html( $browser ) . '</p>';
 
 		$member = $s['history']
-			? __( 'If you are signed in, we also save on our server which videos you watch, how much of each, where you left off and when you finished, so that you can carry on from another device and so that we can see how our videos are used. You can turn this off under “Watch history” on your WordPress profile, or ask us to.', 'cueflag' )
+			? __( 'If you are signed in, we also save on our server which videos you watch, how much of each, where you left off, and when you finished, so that you can carry on from another device and so that we can see how our videos are used. You can turn this off under “Watch history” on your WordPress profile, or ask us to.', 'cueflag' )
 			: __( 'If you are signed in, we save which videos you watch on our server only if “Watch history” is turned on in your WordPress profile.', 'cueflag' );
 		$member .= ' ' . ( $keep > 0
 			/* translators: %s: a number of months */
@@ -43,14 +43,14 @@ final class Privacy {
 			$html .= '<p>' . esc_html__( 'When you finish the video of a course lesson, we save that with your account, so that the lesson can be completed.', 'cueflag' ) . '</p>';
 		}
 
-		$html .= '<p>' . esc_html__( 'Our videos are delivered by video services: Mux, Bunny, YouTube or Vimeo. To send you a video, its picture or its captions, the service receives your IP address and details of your browser, as any website does.', 'cueflag' );
+		$html .= '<p>' . esc_html__( 'Our videos are delivered by video services: Mux, Bunny, YouTube, or Vimeo. To send you a video, its picture, or its captions, the service receives your IP address and details of your browser, as any website does.', 'cueflag' );
 		if ( $s['embed_thumbnails'] ) {
 			$html .= ' ' . esc_html__( 'The picture of a YouTube or Vimeo video may be loaded from that service before you play it.', 'cueflag' );
 		}
 		$html .= ' ' . esc_html__( 'Once you play a YouTube or Vimeo video, that service’s own player runs, and may set cookies and collect data under its own privacy policy.', 'cueflag' ) . '</p>';
 
 		if ( $s['mux_data'] ) {
-			$text = __( 'For videos delivered by Mux, we use Mux Data to measure playback. Mux receives the page’s address, your IP address, your browser, device and connection, what the player does (play, pause, waiting, errors), and a random ID for the visit.', 'cueflag' )
+			$text = __( 'For videos delivered by Mux, we use Mux Data to measure playback. Mux receives the page’s address, your IP address, your browser, device, and connection, what the player does (play, pause, waiting, errors), and a random ID for the visit.', 'cueflag' )
 				. ' ' . __( 'If you are signed in, it also receives a code that stands for your account, but not your name or email address. It doesn’t if you chose Off yourself under “Watch history”.', 'cueflag' );
 			if ( $s['mux_data_cookies'] ) {
 				$text .= ' ' . __( 'Mux also sets a cookie, to recognize a returning viewer.', 'cueflag' );

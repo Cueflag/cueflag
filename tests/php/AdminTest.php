@@ -264,7 +264,7 @@ final class AdminTest extends TestCase {
 		$html = $this->page();
 		$row  = self::mux_row( $html );
 		$this->assertNotSame( '', $row );
-		$this->assertStringContainsString( 'Not configured (optional: the picker, signed detection and durations for seconds-watched completion need it).', $row );
+		$this->assertStringContainsString( 'Not configured (optional: the picker, signed detection, and durations for seconds-watched completion need it).', $row );
 		$this->assertStringContainsString( 'Mux Video: Read is enough to play and browse; choose Read and Write to add or delete captions or upload video from WordPress.', $row );
 		$this->assertStringContainsString( 'CUEFLAG_MUX_TOKEN_ID', $row );
 		$this->assertStringContainsString( 'CUEFLAG_MUX_TOKEN_SECRET&#039;, &#039;…&#039;', $row );

@@ -162,7 +162,7 @@ final class Admin {
 			checked( '' === $s['accent_color'], true, false ),
 			esc_html__( 'Use the skin’s default color', 'cueflag' )
 		);
-		self::help( __( 'The play button, progress bar and highlighted menu items. Picking a color unticks the box.', 'cueflag' ) );
+		self::help( __( 'The play button, progress bar, and highlighted menu items. Picking a color unticks the box.', 'cueflag' ) );
 		echo '</td></tr>';
 
 		self::select_row( $s, 'title_display', 'cueflag-title-display', __( 'Title', 'cueflag' ), array(
@@ -211,7 +211,7 @@ final class Admin {
 		self::close_group();
 		self::open_group( __( 'Search engines', 'cueflag' ) );
 		self::checkbox( $s, 'video_details', __( 'Tell Google and other search engines about public videos', 'cueflag' ) );
-		self::help( __( 'Adds a public video’s title, picture, length and chapters to its player on its own page or post, so they show only to those who get the player. Never for signed videos, or videos inside a membership shortcode. Turn it off if your SEO plugin already does this.', 'cueflag' ) );
+		self::help( __( 'Adds a public video’s title, picture, length, and chapters to its player on its own page or post, so they show only to those who get the player. Never for signed videos, or videos inside a membership shortcode. Turn it off if your SEO plugin already does this.', 'cueflag' ) );
 		self::close_group();
 		self::close_section();
 	}
@@ -340,7 +340,7 @@ final class Admin {
 
 	/** Videos that aren't on Mux (VideoSource). @param array<string, mixed> $s */
 	private static function sources_tab( array $s ): void {
-		self::intro( __( 'A player also takes a link to a video that isn’t on Mux: an .mp4, .m4v, .mov or .webm file, an .m3u8 stream, or a Bunny Stream, YouTube or Vimeo video. Paste it where the playback ID goes. No key is needed for a video anyone may watch.', 'cueflag' ) );
+		self::intro( __( 'A player also takes a link to a video that isn’t on Mux: an .mp4, .m4v, .mov, or .webm file, an .m3u8 stream, or a Bunny Stream, YouTube, or Vimeo video. Paste it where the playback ID goes. No key is needed for a video anyone may watch.', 'cueflag' ) );
 		self::intro( __( 'Anyone who can see the page can find and share such a link. Keep videos that must stay private on Mux, with signed playback, or in a private Bunny library, set up below.', 'cueflag' ) );
 		self::open_section( __( 'YouTube and Vimeo', 'cueflag' ) );
 		self::open_group( __( 'Before it plays', 'cueflag' ) );
@@ -432,7 +432,7 @@ final class Admin {
 			echo '<p>' . esc_html__( 'Ready. Every video in this pull zone plays with links that expire, only for people who may see the page, in posts by authors with the “Minimum role for signed videos” (under Mux and uploads). The key alone doesn’t make the library private: token authentication must be on at Bunny. Use Check below.', 'cueflag' ) . '</p>';
 		}
 		KeyForms::show( Keys::BUNNY_TOKEN, $notice );
-		self::help( __( 'At Bunny, turn off Keep Original Files, MP4 Fallback and Early-Play for a private library: someone who may watch a video could download those files. MediaCage DRM must be off, or the videos play only in Bunny’s own player.', 'cueflag' ) );
+		self::help( __( 'At Bunny, turn off Keep Original Files, MP4 Fallback, and Early-Play for a private library: someone who may watch a video could download those files. MediaCage DRM must be off, or the videos play only in Bunny’s own player.', 'cueflag' ) );
 		echo '</td></tr>';
 	}
 
@@ -547,7 +547,7 @@ final class Admin {
 
 	/** Only with FluentCommunity: its settings are absent from every other form, and keep their stored values. */
 	private static function lessons_tab( array $s ): void {
-		self::intro( __( 'For FluentCommunity lessons that hold a Cueflag video. Each block can choose whether it counts, its measure and its threshold.', 'cueflag' ) );
+		self::intro( __( 'For FluentCommunity lessons that hold a Cueflag video. Each block can choose whether it counts, its measure, and its threshold.', 'cueflag' ) );
 		self::open_section();
 		self::open_group( __( 'Completion', 'cueflag' ) );
 		self::checkbox( $s, 'fc_require_end', __( 'Lessons with a Cueflag video can be completed only after the video plays to its end', 'cueflag' ) );
@@ -827,7 +827,7 @@ final class Admin {
 		} elseif ( Mux\Credentials::TOKEN_SECRET === $problem ) {
 			echo '<p>' . esc_html__( 'The secret in CUEFLAG_MUX_TOKEN_SECRET can’t be used. Paste the secret key exactly as Mux showed it.', 'cueflag' ) . '</p>';
 		} else {
-			echo '<p>' . esc_html__( 'Not configured (optional: the picker, signed detection and durations for seconds-watched completion need it).', 'cueflag' ) . '</p>';
+			echo '<p>' . esc_html__( 'Not configured (optional: the picker, signed detection, and durations for seconds-watched completion need it).', 'cueflag' ) . '</p>';
 			echo '<p>' . esc_html__( 'In Mux, create an access token for the environment that holds your videos. Mux Video: Read is enough to play and browse; choose Read and Write to add or delete captions or upload video from WordPress. Add it to wp-config.php:', 'cueflag' ) . '</p>';
 			echo '<pre>' . esc_html( "define( 'CUEFLAG_MUX_TOKEN_ID', '…' );\ndefine( 'CUEFLAG_MUX_TOKEN_SECRET', '…' );" ) . '</pre>';
 		}

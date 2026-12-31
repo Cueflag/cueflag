@@ -154,7 +154,7 @@
 				),
 				wrong && el( Notice, { status: 'error', isDismissible: false }, helpers.isBunnyEmbed( typed )
 					? __( 'This Bunny link doesn’t say which pull zone the video is in. An administrator can add the zone under Settings → Cueflag → Other sources, or paste the video’s HLS playlist URL here instead.', 'cueflag' )
-					: __( 'That isn’t a Mux playback ID or a link to a video Cueflag can play: a Bunny Stream, YouTube or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm or .m3u8 file.', 'cueflag' ) )
+					: __( 'That isn’t a Mux playback ID or a link to a video Cueflag can play: a Bunny Stream, YouTube, or Vimeo link, or an https link to an .mp4, .m4v, .mov, .webm, or .m3u8 file.', 'cueflag' ) )
 			) : null,
 			browsing && el( LibraryBrowser, {
 				attributes: { title: '' },

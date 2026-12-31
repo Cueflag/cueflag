@@ -192,7 +192,7 @@ final class Context {
 		}
 		if ( null !== $given && '' !== $given && ! self::$scope_flagged ) { // a caller meant a scope and it's malformed
 			self::$scope_flagged = true; // once per request; the message never holds the value
-			_doing_it_wrong( 'cueflag_player', esc_html__( 'The scope argument must look like "name:123" (lower-case letters, digits and underscores, a colon, then a positive whole number). It was ignored.', 'cueflag' ), esc_html( CUEFLAG_VERSION ) );
+			_doing_it_wrong( 'cueflag_player', esc_html__( 'The scope argument must look like "name:123" (lower-case letters, digits, and underscores, a colon, then a positive whole number). It was ignored.', 'cueflag' ), esc_html( CUEFLAG_VERSION ) );
 		}
 		/**
 		 * The scope of this render, for an integration that owns it ("<name>:<positive id>", e.g.
