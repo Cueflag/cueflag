@@ -2,7 +2,7 @@
 require dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
 define( 'ABSPATH', '/tmp/wp/' );
-define( 'CUEFLAG_VERSION', '1.0.0' );
+define( 'CUEFLAG_VERSION', '1.0.0-rc.1' );
 define( 'CUEFLAG_FILE', dirname( __DIR__, 2 ) . '/cueflag/cueflag.php' );
 define( 'CUEFLAG_DIR', dirname( __DIR__, 2 ) . '/cueflag/' );
 define( 'CUEFLAG_URL', 'https://example.test/wp-content/plugins/cueflag/' );
